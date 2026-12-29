@@ -40,7 +40,7 @@ theorem theorem_one {k : ℕ} (hk : 3 ≤ k) (hR : Realization k) (hB : BoundedG
             ↔ Admissible k v (Fintype.card (Fin (s.1 : ℕ))) t
               ∧ t ≤ P k v (Fintype.card (Fin (s.1 : ℕ)))) := by
     rintro ⟨n, g⟩
-    letI := g
+    let := g
     obtain ⟨v₀, hv₀⟩ := hB (Fin (n : ℕ))
     have hT : ∀ v : ℕ, ∃ T : ℕ, k < v → ∀ t : ℕ, T ≤ t →
         ((∃ μ : SBlock k v (Fin (n : ℕ)) → ℕ, IsDesign μ t)
@@ -70,7 +70,7 @@ theorem theorem_one {k : ℕ} (hk : 3 ≤ k) (hR : Realization k) (hB : BoundedG
         · exact h
       refine ⟨hT v hv t (by omega),
         ⟨fun ⟨B, hB'⟩ => theorem_one_necessity_simple hk hv B hB', fun h => ?_⟩⟩
-      have h3 := h.2
+      have h3 : t ≤ P k v (Fintype.card (Fin (n : ℕ))) := h.2
       omega
   choose M hM using key
   have : ∀ n : Fin N, Fintype (Group (Fin (n : ℕ))) := fun n =>
@@ -82,8 +82,9 @@ theorem theorem_one {k : ℕ} (hk : 3 ≤ k) (hR : Realization k) (hB : BoundedG
       H1 G (le_trans (le_max_left _ _) hn) v hv t⟩
   · have hlt : Fintype.card G < N := by omega
     let e : Fin (Fintype.card G) ≃ G := (Fintype.equivFin G).symm
-    letI gs : Group (Fin (Fintype.card G)) := e.group
-    let f : Fin (Fintype.card G) ≃* G := e.mulEquiv
+    let gs : Group (Fin (Fintype.card G)) := e.group
+    let f : @MulEquiv (Fin (Fintype.card G)) G gs.toMulOneClass.toMulOne.toMul _ :=
+      e.mulEquiv
     let s : (Σ n : Fin N, Group (Fin (n : ℕ))) := ⟨⟨Fintype.card G, hlt⟩, gs⟩
     have hs : M s ≤ univ.sup M := le_sup (f := M) (mem_univ s)
     have hmax : M s ≤ max v t := by
@@ -95,9 +96,16 @@ theorem theorem_one {k : ℕ} (hk : 3 ≤ k) (hR : Realization k) (hB : BoundedG
     obtain ⟨a, b⟩ := hM s v hv t hmax
     have hcard : Fintype.card (Fin (Fintype.card G)) = Fintype.card G := Fintype.card_fin _
     have a' : (∃ μ : SBlock k v (Fin (Fintype.card G)) → ℕ, IsDesign μ t)
-        ↔ Admissible k v (Fintype.card G) t := hcard ▸ a
+        ↔ Admissible k v (Fintype.card G) t := by
+      have h : (∃ μ : SBlock k v (Fin (Fintype.card G)) → ℕ, IsDesign μ t)
+          ↔ Admissible k v (Fintype.card (Fin (Fintype.card G))) t := a
+      rwa [hcard] at h
     have b' : (∃ B : Finset (SBlock k v (Fin (Fintype.card G))), IsSimpleDesign B t)
-        ↔ Admissible k v (Fintype.card G) t ∧ t ≤ P k v (Fintype.card G) := hcard ▸ b
+        ↔ Admissible k v (Fintype.card G) t ∧ t ≤ P k v (Fintype.card G) := by
+      have h : (∃ B : Finset (SBlock k v (Fin (Fintype.card G))), IsSimpleDesign B t)
+          ↔ Admissible k v (Fintype.card (Fin (Fintype.card G))) t
+            ∧ t ≤ P k v (Fintype.card (Fin (Fintype.card G))) := b
+      rwa [hcard] at h
     exact ⟨⟨fun h => a'.mp (exists_isDesign_of_mulEquiv f.symm h),
         fun h => exists_isDesign_of_mulEquiv f (a'.mpr h)⟩,
       ⟨fun h => b'.mp (exists_isSimpleDesign_of_mulEquiv f.symm h),
