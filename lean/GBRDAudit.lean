@@ -1,0 +1,25 @@
+-- SPDX-License-Identifier: GPL-3.0-only
+import GBRD
+
+-- One #print axioms line per public theorem. CI fails on any axiom beyond
+-- propext, Classical.choice and Quot.sound.
+#print axioms GBRD.SBlock.toPair_injective
+#print axioms GBRD.normalize
+#print axioms GBRD.admissible_of_isDesign
+#print axioms GBRD.le_P_of_isSimpleDesign
+#print axioms GBRD.theorem_one_necessity_simple
+#print axioms GBRD.card_filter_uses
+#print axioms GBRD.isSimpleDesign_univ
+#print axioms GBRD.isDesign_one
+#print axioms GBRD.isSimpleDesign_compl_iff
+#print axioms GBRD.isSimpleDesign_zero_iff
+#print axioms GBRD.isSimpleDesign_P_iff
+#print axioms GBRD.card_simpleDesign_symm
+#print axioms GBRD.card_simpleDesign_endpoints
+#print axioms GBRD.integral_theorem
+#print axioms GBRD.eventually_isDesign_iff
+#print axioms GBRD.theorem_three_low
+#print axioms GBRD.theorem_three_high
+#print axioms GBRD.large_group_simple
+#print axioms GBRD.large_group_repeated
+#print axioms GBRD.theorem_one
