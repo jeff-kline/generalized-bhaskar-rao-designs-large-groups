@@ -12,7 +12,7 @@ Codex, which also drafted the proofs, 29 December 2026, compared every imported 
 
 ## Search of earlier work
 
-Codex, 29 December 2026: [search record](P1-SEARCH-LOG.md). We search for and credit papers and preprints (journals, arXiv, Hexagon, aiXiv), and repositories or archives devoted to a result that the searches we log can find. When we find an earlier result anywhere else, such as a note inside a larger repository, we credit it, say where it appears and how we found it. We do not undertake to search for such results, and our novelty statements do not cover them.
+Codex, 29 December 2026: [search record](P1-SEARCH-LOG.md). We search for and credit papers and preprints (journals, arXiv, Hexagon, aiXiv), and repositories or archives devoted to a result that the searches we log can find. When we find an earlier result anywhere else, such as a note inside a larger repository, we credit it, say where it appears and how we found it. We do not undertake to search for such results, and our novelty statements do not cover them. Claude also searched copies of other authors' papers and repositories kept from earlier projects for the terms Bhaskar Rao, GBRD and generalized Hall–Paige, and found nothing that overlaps with the theorems.
 
 ## Checks of the working notes
 
