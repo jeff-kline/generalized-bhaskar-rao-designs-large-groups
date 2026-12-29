@@ -62,7 +62,8 @@ theorem theorem_three_low {k : ℕ} (hk : 3 ≤ k) (hR : Realization k) :
       rw [sum_boole]
       congr 2
       ext b
-      simp [and_comm]
+      simp only [mem_filter, mem_univ, true_and]
+      exact and_comm
     rw [sum_sub_distrib, hc i j hij x, hU]
     simp only [hy]
     rw [Nat.cast_sub (hU2 i j hij x)]
@@ -239,7 +240,8 @@ theorem exists_isDesign_of_simple {k v t : ℕ} {G : Type} [Group G] [Fintype G]
     rw [sum_boole, Nat.cast_id, ← hB i j hij x]
     congr 1
     ext b
-    simp [and_comm]
+    simp only [mem_filter, mem_univ, true_and]
+    exact and_comm
   rw [sum_add_distrib, h1, sum_const, card_filter_uses hk2 i j hij x, ← hp, smul_eq_mul]
   exact hdiv
 

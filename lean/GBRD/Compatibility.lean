@@ -45,8 +45,10 @@ theorem sum_card_uses (U : Finset (SBlock k v G)) (i j : Fin v) :
   rw [filter_filter]
   congr 1
   ext b
-  simp [SBlock.Uses, and_assoc]
+  simp only [mem_filter]
+  exact and_congr_right fun _ => and_assoc
 
+omit [Fintype G] in
 /-- A block uses some tag, when `k ≥ 2`. -/
 theorem exists_uses (hk : 2 ≤ k) (b : SBlock k v G) :
     ∃ i j : Fin v, i < j ∧ ∃ x : G, b.Uses i j x := by
