@@ -94,3 +94,12 @@ The locations below cover the cited sentences in the introduction and results, t
 
 The first reading, recheck, second reading, imported-results report, KLP comparison and search log were used only to test the public claims. No working-note review or spot-check exchange was used as evidence. No conclusion here depends on having read those materials.
 
+
+## Recheck
+
+The same reader checked the changes from `7a41e7d` to `a32d687` against the revised theorem statements.
+
+- **Abstract, all three paragraphs and matching README text — PASS.** Both finite-exception statements use the same fixed-$k$ threshold. The capacity and admissible interior count match Theorems 1 and 2. The error is per block on the smaller side. The final sentence applies Theorem 3 at $t=1$ with no bans and the quotient restriction at each pair.
+- **Difference matrix, tag and simplicity — PASS.** Quotients run across columns for each row pair. A tag includes the point pair. Equality of signed blocks already accounts for common right translation, and a support may recur.
+- **Theorem 3, final sentence — PASS.** The upper range is admissible $P/2<t\le P$. Both the exchange of sets and complementary multiplicity are explicit.
+- **Review record, “Check of the public claims” — replace the last sentence.** Keeping the planned version and stating candidate status was one of the options in the report. Use “The revisions address the findings, sometimes in different words. The citation file retains version 1.0.0 and identifies it as a release candidate.” The description of the original scope and findings passes.

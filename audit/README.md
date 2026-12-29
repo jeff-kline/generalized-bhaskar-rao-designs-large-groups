@@ -24,11 +24,11 @@ Codex, 29 December 2026: [search record](P1-SEARCH-LOG.md). We search for and cr
 
 ## Check of the public claims
 
-A third fresh Codex examiner, 29 December 2026, tested each statement in the abstract, Sections 1 to 3, the README and the release records at commit 7a41e7d against the theorems, sources and reports, taking the proofs as given: [report](reviews/claims-check.md). It found imprecise sentences in the abstract, the introduction and the text of Section 2, two overstated sentences about earlier work in the README, one wrong sentence in the README's summary of the completion theorem, which omitted that the two sets of blocks must be disjoint, and wrong or overstated sentences in the records. All its corrections were applied, some in slightly different words, except that the citation file keeps the version number 1.0.0 and says that it is a candidate.
+A third fresh Codex examiner, 29 December 2026, tested each statement in the abstract, Sections 1 to 3, the README and the release records at commit 7a41e7d against the theorems, sources and reports, taking the proofs as given: [report](reviews/claims-check.md). It found imprecise sentences in the abstract, the introduction and the text of Section 2, two overstated sentences about earlier work in the README, one wrong sentence in the README's summary of the completion theorem, which omitted that the two sets of blocks must be disjoint, and wrong or overstated sentences in the records. The revisions address the findings, sometimes in different words. The citation file retains version 1.0.0 and identifies it as a release candidate. The same examiner rechecked the changes at commit a32d687, including the shortened abstract, and passed all the mathematical passages; the recheck is at the end of the report.
 
 ## Checks of the working notes
 
-Codex, 29 December 2026, one section at a time, each conditional on the interfaces it states. These are checks of the notes, not of the assembled paper. The reports are in [inputs/modular](inputs/modular): absorber, greedy, uniform, martingale, depleted, quotas, lattice, global, core and horizon. Dispositions of the findings are pending.
+Codex, 29 December 2026, one section at a time, each conditional on the interfaces it states. These are checks of the notes, not of the assembled paper. The reports are in [inputs/modular](inputs/modular): absorber, greedy, uniform, martingale, depleted, quotas, lattice, global, core and horizon. Five entries asked for clarification, and all five are resolved in the paper: [dispositions](reviews/dispositions.md), prepared by Codex, which also drafted the proofs.
 
 ## Spot checks
 
