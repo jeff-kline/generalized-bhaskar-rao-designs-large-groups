@@ -10,6 +10,6 @@
 | A1 · Claims and evidence | PENDING | [Review record](audit/README.md). One reading of an earlier draft of the whole paper by a fresh AI examiner found one local gap, which was repaired and reread. Codex, which also drafted the proofs, compared the two decomposition inputs and the difference-matrix results with their sources and checked the conjecture's attribution and formulation. A separate comparison addresses Kuperberg, Lovett and Peled. A second fresh examiner read the two hardest sections and found no obstruction. A separate claims check covered the opening sections, README and release records at commit 7a41e7d; its findings were addressed and the changes rechecked. No independent human expert has examined the proofs. |
 | R1 · Reproduction and archive | PARTIAL | [Build and evidence](VERIFICATION.md), [citation](CITATION.cff), [correction policy](CORRECTIONS.md) and [license](LICENSE). [Manifest](MANIFEST.sha256). There is no tag, archive or DOI. |
 
-**Prose.** The author approved the title on 29 December 2026, in a dated entry kept with the release workspace. The abstract, the introduction and the other text have not yet been approved.
+**Prose.** The author approved the title, the abstract, the introduction and the README on 29 December 2026, in dated entries kept with the release workspace. The last three were approved as they stand at commit 8d641e8.
 
 The primary object is a proof. The release has no numerical experiment or computer certificate. The repository is private to the author.
