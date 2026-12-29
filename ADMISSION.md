@@ -4,9 +4,9 @@
 
 ## Version 1.1.0 (release candidate)
 
-29 December 2026 (UTC). This version adds Lean 4 proofs of parts of the paper and a section on them in the paper and in the README. No theorem or proof in the paper changed. The title and the abstract are unchanged. The Lean code is the branch `lean` at commit f0b4568, merged into this version.
+29 December 2026 (UTC). This version adds Lean 4 proofs of parts of the paper and a section on them in the paper and in the README. No theorem or proof in the paper changed. The title is unchanged, and the abstract has one new sentence, on Lean. The Lean code is the branch `lean` at commit f0b4568, merged into this version.
 
-**Prose.** On 29 December 2026 (UTC) the author approved the coverage table, the text and bullets of the README section on formal verification, the new bullet in *What is new*, and the paper's section on formal verification. The dated entry is kept with the release workspace. The sentence on Lean under Role of AI is the author's standard text.
+**Prose.** On 29 December 2026 (UTC) the author approved the coverage table, the text and bullets of the README section on formal verification, the new bullet in *What is new*, the paper's section on formal verification, its new sentences under Role of AI and Release history, and the new last sentence of the abstract. The dated entries are kept with the release workspace.
 
 | Gate | Status | Evidence and limits |
 |---|---|---|

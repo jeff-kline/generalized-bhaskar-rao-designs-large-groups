@@ -10,7 +10,7 @@ No result depends on a computer calculation. The mathematical evidence consists 
 
 `make paper` replaces `paper/main.pdf` with a rebuilt copy. It needs `pdflatex` and the packages `amsmath`, `amssymb`, `amsthm`, `booktabs`, `microtype`, `fancyhdr`, `geometry`, `xcolor` and `hyperref`, and it loads `glyphtounicode.tex` if present. It runs three passes and fails if the last log reports an undefined reference, an overfull box or a request to run LaTeX again. The recorded compiler is pdfTeX 3.141592653-2.6-1.40.22 (TeX Live 2021/MacPorts).
 
-SHA-256 of `paper/main.pdf`: `26eb8df54001c62eb179e50c69a7c62b124e37fbc524bc2d702651ab4eb00fd0`
+SHA-256 of `paper/main.pdf`: `7debd7ce29714122f6083b6fd8f164ebec7590cd4b4ad1a7997a9a2f9b7044a4`
 
 This is version 1.1.0. For version 1.0.0, the tagged PDF has SHA-256 `79fbb0db3b8d711fde05faba6af6bf772cd9ae03105a8357b4ce9afce34ccdd1`, and `make paper` on the Zenodo archive reproduces it.
 

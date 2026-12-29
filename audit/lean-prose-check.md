@@ -18,4 +18,6 @@ The report quotes a working draft of the text by line number. The dispositions, 
 
 The examiner did not see the final wording of R1 to R5, which follows its suggestions. It did not check the proofs of the paper, and it did not read every formal proof line by line; the Lean kernel checks those.
 
+The last sentence of the abstract, on Lean, was added after that report. The same examiner checked it against the Lean source on 29 December 2026 and passed it.
+
 Verdict: PASS after the corrections above
