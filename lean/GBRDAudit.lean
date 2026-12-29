@@ -22,6 +22,9 @@ import GBRD
 #print axioms GBRD.integral_theorem
 #print axioms GBRD.lattice_theorem
 #print axioms GBRD.compatible_of_passesTests
+#print axioms GBRD.passesTests_of_int
+#print axioms GBRD.passesTests_of_compatible
+#print axioms GBRD.compatible_iff_passesTests
 #print axioms GBRD.eventually_isDesign_iff
 #print axioms GBRD.theorem_three_low
 #print axioms GBRD.theorem_three_high

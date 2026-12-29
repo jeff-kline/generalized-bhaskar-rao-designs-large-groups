@@ -262,6 +262,73 @@ theorem compatible_of_passesTests (hk : 3 ≤ k) (hv : k + 2 ≤ v) (y : Fin v �
   obtain ⟨c, hc⟩ := (lattice_theorem hk hv _).mpr h
   exact compatible_of_int c y fun i j hij x => (hc i j hij x).symm
 
+/-- Summing over pairs a function given as a sum over the supports containing the pair. -/
+theorem sum_supports {M : Type*} [AddCommGroup M] (m : Fin v → Fin v → M)
+    (a : Finset (Fin v) → Fin v → Fin v → M)
+    (h : ∀ i j : Fin v, i < j →
+      m i j = ∑ S ∈ (univ.powersetCard k).filter (fun S => i ∈ S ∧ j ∈ S), a S i j) :
+    (∑ i, ∑ j, if i < j then m i j else 0)
+      = ∑ S ∈ (univ : Finset (Fin v)).powersetCard k, Core.pairSum S (a S) := by
+  have e : ∀ i j : Fin v, (if i < j then m i j else 0)
+      = ∑ S ∈ (univ : Finset (Fin v)).powersetCard k,
+          if i ∈ S ∧ j ∈ S ∧ i < j then a S i j else 0 := by
+    intro i j
+    by_cases hij : i < j
+    · simp only [hij, ↓reduceIte, and_true]
+      rw [h i j hij, sum_filter]
+    · simp [hij]
+  rw [sum_congr rfl fun i _ => sum_congr rfl fun j _ => e i j,
+    sum_congr rfl fun i _ => sum_comm, sum_comm]
+  exact sum_congr rfl fun S _ => (pairSum_univ_form S (a S)).symm
+
+/-- The tests (3) are necessary for compatibility. -/
+theorem passesTests_of_compatible (y : Fin v → Fin v → G → ℕ) (h : Compatible k y) :
+    PassesTests k (fun i j x => (y i j x : ℤ)) := by
+  obtain ⟨⟨c, hc⟩, a, ha⟩ := h
+  refine ⟨fun p => ?_, ?_, fun hodd => ?_⟩
+  · have e1 : (∑ i, ∑ j, if i < j ∧ (i = p ∨ j = p) then ∑ x, (y i j x : ℤ) else 0)
+        = ∑ i, ∑ j, if i < j then (if i = p ∨ j = p then ∑ x, (y i j x : ℤ) else 0) else 0 :=
+      sum_congr rfl fun i _ => sum_congr rfl fun j _ => ite_and _ _ _ _
+    rw [e1, sum_supports (k := k) _
+      (fun S i j => 0 + (if i = p then c S else 0) + (if j = p then c S else 0)) ?_]
+    · refine dvd_sum fun S hS => ?_
+      rw [Core.pairSum_form 0 (fun i => if i = p then c S else 0), (mem_powersetCard.mp hS).2,
+        smul_zero, zero_add, nsmul_eq_mul]
+      exact Dvd.intro _ rfl
+    · intro i j hij
+      by_cases hi : i = p
+      · subst hi
+        simp [hij.ne', hc i j hij]
+      · by_cases hj : j = p
+        · subst hj
+          simp [hij.ne, hc i j hij]
+        · simp [hi, hj]
+  · rw [sum_supports (k := k) _ (fun S _ _ => c S + 0 + 0) fun i j hij => by simp [hc i j hij]]
+    refine dvd_sum fun S hS => ?_
+    rw [Core.pairSum_form (c S) (fun _ => 0), (mem_powersetCard.mp hS).2, sum_const_zero,
+      smul_zero, add_zero, nsmul_eq_mul]
+    exact Dvd.intro _ rfl
+  · obtain ⟨m, hm⟩ := hodd
+    have e1 : ∀ i j : Fin v, i < j → (∑ x, (y i j x : ℤ) • abClass x)
+        = ∑ S ∈ (univ.powersetCard k).filter (fun S => i ∈ S ∧ j ∈ S),
+            ((0 + a S i + a S j) + 2 • (-a S j)) := by
+      intro i j hij
+      simp only [natCast_zsmul]
+      refine (ha i j hij).trans (sum_congr rfl fun S _ => ?_)
+      rw [two_nsmul]
+      abel
+    refine ⟨∑ S ∈ (univ : Finset (Fin v)).powersetCard k,
+      (m • ∑ i ∈ S, a S i + Core.pairSum S (fun _ j => -a S j)), ?_⟩
+    rw [sum_supports (k := k) _ _ e1, smul_sum]
+    refine sum_congr rfl fun S hS => ?_
+    rw [Core.pairSum_add, Core.pairSum_nsmul, Core.pairSum_form, (mem_powersetCard.mp hS).2,
+      smul_zero, zero_add, smul_add, ← mul_nsmul', show k - 1 = 2 * m by omega]
+
+/-- For `v ≥ k + 2`, compatibility on the full family of supports is the same as the tests (3). -/
+theorem compatible_iff_passesTests (hk : 3 ≤ k) (hv : k + 2 ≤ v) (y : Fin v → Fin v → G → ℕ) :
+    Compatible k y ↔ PassesTests k (fun i j x => (y i j x : ℤ)) :=
+  ⟨passesTests_of_compatible y, compatible_of_passesTests hk hv y⟩
+
 end GBRD
 
 end
