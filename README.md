@@ -18,7 +18,7 @@ For blocks of size three, earlier work settles the question exactly for many cla
 - **Counting (Theorem 2).** As $n$ grows, the logarithm of the number of designs without repeated blocks is determined, uniformly in the group, the number of points and the index.
 - **Completion (Theorem 3).** For large $n$, a sufficiently small set of prescribed blocks extends to a design that also avoids a prescribed set of forbidden blocks.
 
-Not new: for a fixed group and many points, existence with repeated blocks allowed is an application of known decomposition theorems (Section 7). The local tools come from the author's [paper on difference matrices](https://doi.org/10.5281/zenodo.25737881), which treats the case $v=k$. The reading of designs with $t=1$ as group divisible designs is well known. Novelty is claimed only relative to the sources searched: we found no earlier theorem with one threshold for all $v>k$ and all $t$, and no earlier logarithmic count or completion theorem for these designs. See [the prior-work record](audit/P1-SEARCH-LOG.md).
+Not new: for block sizes $k\ge8$, a theorem of Kuperberg, Lovett and Peled covers part of the range of Theorems 1 and 2 at high density; see below. For a fixed group and many points, existence with repeated blocks allowed is an application of known decomposition theorems (Section 7). The local tools come from the author's [paper on difference matrices](https://doi.org/10.5281/zenodo.25737881), which treats the case $v=k$. The reading of designs with $t=1$ as group divisible designs is well known. Novelty is claimed only relative to the sources searched: we found no earlier theorem with one threshold for all $v>k$ and all $t$, and no earlier logarithmic count or completion theorem for these designs. See [the prior-work record](audit/P1-SEARCH-LOG.md).
 
 ## Earlier work
 
@@ -27,7 +27,7 @@ Not new: for a fixed group and many points, existence with repeated blocks allow
 - **Blocks of size four and five.** [Abel, Chan, Combe and Palmer](https://doi.org/10.1007/s10623-010-9477-6).
 - **A fixed group and many points.** The decomposition theorem of Lamken and Wilson, strengthened by Hartmann, in the form of [Chee and coauthors](https://arxiv.org/abs/1401.3925). We also use [Keevash](https://arxiv.org/abs/1802.05900) to partition the remaining supports into designs.
 - **Exactly $k$ points.** [Kline](https://doi.org/10.5281/zenodo.25737881) treats difference matrices over large groups and supplies the local tools.
-- **General existence and counting.** [Kuperberg, Lovett and Peled](https://arxiv.org/abs/1302.4295) treat many regular structures. Their size condition fails when $v$ and $t$ are fixed and the group grows.
+- **General existence and counting.** [Kuperberg, Lovett and Peled](https://arxiv.org/abs/1302.4295) treat many regular structures. For fixed $v>k\ge8$ their theorems already give existence, with a more precise count, when the group grows and the fraction of all signed blocks used stays away from zero and one. Their size condition misses every fixed multiplicity and, for $3\le k\le7$, every multiplicity as the group grows. The [comparison](audit/reviews/klp-overlap.md) gives the range and its proof.
 
 ## What the theorems do not say
 

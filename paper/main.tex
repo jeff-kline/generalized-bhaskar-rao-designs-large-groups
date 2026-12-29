@@ -58,16 +58,16 @@ The Hall--Paige obstruction can be seen by adding labels in the abelianization $
 For fixed $k$ and $G$ and large $v$, existence with repetitions allowed follows from the coloured digraph decomposition theorem of Lamken and Wilson, strengthened to superpure decompositions by Hartmann, in the form given by Chee and coauthors \cite[Theorem 3]{chee}. To cover all multiplicities up to capacity without repeated signed blocks, we also use Keevash's theorem on decomposing multidesigns \cite[Theorem 7.10]{keevash}. Section~\ref{sec:finite} checks the hypotheses. The new difficulty is a group that grows while the number of points is arbitrary. In that range a pair of points may lie in very few supports, or in far more supports than there are group elements, and one argument has to cover both.
 
 \head{Exact results for particular groups}
-Much is known without any size condition. For blocks of size three, Ge, Greig, Seberry and Seberry \cite[Theorem 38]{ge} completed the case of abelian groups, after work of several authors. Later work covers groups of odd order \cite{odd}, supersolvable groups and solvable groups of order prime to three \cite{supersolvable}, and groups of order $2^a3^b$ \cite{twothree}. Nelson \cite[Section~4.2]{nelson} summarizes these and other classes and adds further groups. Blocks of size four and five are studied in \cite{four}. These results are exact and cover infinitely many groups. Ours makes no assumption on the group beyond its size and covers every block size, but it says nothing about small groups.
+Much is known without any size condition. For blocks of size three, Ge, Greig, Seberry and Seberry \cite[Theorem 38]{ge} completed the case of abelian groups, after work of several authors. Later work covers groups of odd order \cite{odd}, supersolvable groups and solvable groups of order prime to three \cite{supersolvable}, and groups of order $2^a3^b$ \cite{twothree}. Nelson \cite[Section~4.2]{nelson} summarizes these and other classes and adds further groups. Blocks of size four and five are studied in \cite{four}. These results are exact and cover infinitely many groups. Ours covers every block size and makes no assumption on the structure of the group, but it leaves finitely many cases undecided for each $k$.
 
-For designs on exactly $k$ points, the earlier paper \cite{dm} supplies the local tools used here. A general theorem of Kuperberg, Lovett and Peled \cite{klp} gives existence and counts for many regular structures. Its size condition fails when $v$ and $t$ are fixed and $n$ grows.
+For designs on exactly $k$ points, the earlier paper \cite{dm} supplies the local tools used here. A general theorem of Kuperberg, Lovett and Peled \cite{klp} gives existence and counts for many regular structures. For fixed $v>k\ge8$ it already gives existence, with a more precise count, when $n$ grows and the fraction of all signed blocks that is used stays away from zero and one. Its size condition misses every fixed multiplicity and, for $3\le k\le7$, every multiplicity as $n$ grows. Section~\ref{sec:results} gives the range.
 
 \head{What the paper proves}
 Our three main theorems concern existence, counting and completion. Theorem~\ref{exist} decides existence, with or without repeated blocks, apart from finitely many triples $(n,v,t)$ for each $k$. Theorem~\ref{count} gives the logarithm of the number of designs without repeated blocks for large $n$, uniformly in $G$, $v$ and $t$. Theorem~\ref{comp} completes a prescribed set of blocks while avoiding a forbidden set. For $t=1$ and large $n$ it says that a partial design in which no pair sees a quotient twice, with at most $\eps_kn$ blocks through each pair, extends to a full design whenever the conditions hold.
 
 A design with $t=1$ also has a well-known geometric form, described for instance in the introduction of \cite{ge}. Replace each point $i$ by a class of $n$ points $(x,i)$ with $x\in G$, and replace a block with labels $g_i$ by its $n$ translates $\{(g_ix,i)\}$, $x\in G$. Two points in different classes then lie in exactly one translated block. This is a group divisible design with $v$ classes of size $n$ and blocks of size $k$, on which $G$ acts by right multiplication. No element other than the identity fixes a point. For each fixed $k$ and all $v>k$, every sufficiently large group for which the conditions hold therefore acts in this way on such a design.
 
-\section{Definitions and results}
+\section{Definitions and results}\label{sec:results}
 Let $G$ have order $n$. A signed block consists of a $k$-subset $S$ of $[v]$ and potentials $g_i\in G$ for $i\in S$, up to common right translation. Its support is $S$. It uses the tagged label $(ij,g_i g_j^{-1})$ on each pair $ij\subset S$, $i<j$. A generalized Bhaskar Rao design of multiplicity $t$ uses each tagged label $t$ times. Its underlying ordinary design has index $nt$. We call it simple when no normalized signed block repeats. Several blocks may have the same support.
 
 Write
@@ -98,6 +98,12 @@ Let $Z_t$ count simple designs on named points and named group elements, with un
 Here $H_2(p)=-p\log p-(1-p)\log(1-p)$, using natural logarithms. The endpoint counts are one.
 \end{theorem}
 For example, at index one the formula is $\log Z_1=(Fn/h)(\log P-h+1+o(1))$. The simple count includes no quotient by automorphisms of the group or permutations of points. The error in Theorem~\ref{count} concerns the logarithm.
+
+Part of Theorems~\ref{exist} and~\ref{count} was known. For admissible multiplicities, Kuperberg, Lovett and Peled \cite[Theorems 2.4 and 2.5]{klp} give existence without repeated blocks and a more precise count when
+\[
+ \frac{Fn}{h}\min(t,P-t)\ge C R^6\log^6(16R),\qquad R=F(n-1)+\min\Big\{F,\binom vk\Big\},
+\]
+where $C$ is absolute. The release repository contains the verification of their hypotheses. The range excludes every fixed multiplicity as $n$ grows, and for $3\le k\le7$ it excludes every multiplicity.
 
 For a set of blocks $U$ let $U[e]$ be the subset through pair $e$ and $\deg_U(e,x)$ the number using tag $(e,x)$.
 \begin{theorem}[Completion]\label{comp}

@@ -10,6 +10,10 @@ A fresh Codex examiner, 29 December 2026, read the 18-page draft from start to f
 
 Codex, which also drafted the proofs, 29 December 2026, compared every imported theorem with its source and listed where the paper verifies each hypothesis: [report](reviews/inputs-check.md). It covers the decomposition theorem of Lamken, Wilson and Hartmann, Keevash's theorem, the difference-matrix paper and the statement and credit of the generalized Hall–Paige conjecture. It found no missing hypothesis.
 
+## Overlap with an earlier general theorem
+
+Codex, 29 December 2026, determined the range in which the theorems of Kuperberg, Lovett and Peled already give existence or counts for these designs, and verified their hypotheses there: [comparison](reviews/klp-overlap.md).
+
 ## Search of earlier work
 
 Codex, 29 December 2026: [search record](P1-SEARCH-LOG.md). We search for and credit papers and preprints (journals, arXiv, Hexagon, aiXiv), and repositories or archives devoted to a result that the searches we log can find. When we find an earlier result anywhere else, such as a note inside a larger repository, we credit it, say where it appears and how we found it. We do not undertake to search for such results, and our novelty statements do not cover them. Claude also searched copies of other authors' papers and repositories kept from earlier projects for the terms Bhaskar Rao, GBRD and generalized Hall–Paige, and found nothing that overlaps with the theorems.
