@@ -26,3 +26,11 @@ import GBRD
 #print axioms GBRD.large_group_simple
 #print axioms GBRD.large_group_repeated
 #print axioms GBRD.theorem_one
+#print axioms GBRD.sum_uses_smul
+#print axioms GBRD.sum_card_uses
+#print axioms GBRD.exists_uses
+#print axioms GBRD.compatible_of_int
+#print axioms GBRD.SBlock.uses_map
+#print axioms GBRD.exists_isDesign_of_mulEquiv
+#print axioms GBRD.exists_isSimpleDesign_of_mulEquiv
+#print axioms GBRD.exists_isDesign_of_simple
