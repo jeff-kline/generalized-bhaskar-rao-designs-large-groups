@@ -6,6 +6,10 @@ All reviews listed here were made by AI systems. No independent human expert has
 
 A fresh Codex examiner, 29 December 2026, read the 18-page draft from start to finish without seeing the notes or the earlier reports: [report](reviews/end-to-end-reading.md). It found one local gap, in the avoidance clause of Lemma 4, and asked for clarifications in the reserve lemma, the rounding argument and the counting section. No theorem statement changed. The repairs are in commit f3e58a4, and the same examiner reread all of them and found no remaining issue: [recheck](reviews/end-to-end-recheck.md). The abstract, the introduction and the plan of the paper were rewritten after that reading. Codex, which also drafted the proofs, checked their mathematics and its corrections were applied.
 
+## Second reading of the hardest sections
+
+A different fresh Codex examiner, 29 December 2026, read the sections on local realizations and greedy matching and on counting with arbitrarily many points, with the difference-matrix paper at hand, and tried to break them: [report](reviews/second-reading.md). It took the generator lemma and the arithmetic tests as given. It rederived the count for numbers of points that grow arbitrarily fast compared with the group and found no obstruction. The mathematical text has since changed only in the name of one local symbol.
+
 ## Check of the imported results
 
 Codex, which also drafted the proofs, 29 December 2026, compared every imported theorem with its source and listed where the paper verifies each hypothesis: [report](reviews/inputs-check.md). It covers the decomposition theorem of Lamken, Wilson and Hartmann, Keevash's theorem, the difference-matrix paper and the statement and credit of the generalized Hall–Paige conjecture. It found no missing hypothesis.

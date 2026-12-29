@@ -6,7 +6,7 @@
 \usepackage[colorlinks,allcolors=pine,pdftitle={The generalized Hall--Paige conjecture and Bhaskar Rao designs over large finite groups},pdfauthor={Jeffery Kline}]{hyperref}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{pine}Generalized Bhaskar Rao designs}
-\fancyhead[R]{\small Draft of 1.0.0}
+\fancyhead[R]{\small Release candidate 1.0.0}
 \fancyfoot[C]{\thepage}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -33,7 +33,7 @@
 \vspace{10pt}
 {\large Jeffery Kline\par}
 \vspace{4pt}
-{\small December 29, 2026\\[3pt]Draft of version 1.0.0, under review\par}
+{\small December 29, 2026\\[3pt]Release candidate for version 1.0.0\par}
 \end{center}
 \vspace{6pt}
 \begin{abstract}
@@ -60,7 +60,7 @@ For fixed $k$ and $G$ and large $v$, existence with repetitions allowed follows 
 \head{Exact results for particular groups}
 Much is known without any size condition. For blocks of size three, Ge, Greig, Seberry and Seberry \cite[Theorem 38]{ge} completed the case of abelian groups, after work of several authors. Later work covers groups of odd order \cite{odd}, supersolvable groups and solvable groups of order prime to three \cite{supersolvable}, and groups of order $2^a3^b$ \cite{twothree}. Nelson \cite[Section~4.2]{nelson} summarizes these and other classes and adds further groups. Blocks of size four and five are studied in \cite{four}. These results are exact and cover infinitely many groups. Ours covers every block size and makes no assumption on the structure of the group, but it leaves finitely many cases undecided for each $k$.
 
-For designs on exactly $k$ points, the earlier paper \cite{dm} supplies the local tools used here. A general theorem of Kuperberg, Lovett and Peled \cite{klp} gives existence and counts for many regular structures. For fixed $v>k\ge8$ it already gives existence, with a more precise count, when $n$ grows and the fraction of all signed blocks that is used stays away from zero and one. Its size condition misses every fixed multiplicity and, for $3\le k\le7$, every multiplicity as $n$ grows. Section~\ref{sec:results} gives the range.
+For designs on exactly $k$ points, the earlier paper \cite{dm} supplies the local tools used here. A general theorem of Kuperberg, Lovett and Peled \cite{klp} gives existence and counts for many regular structures. For fixed $v>k\ge8$ and admissible multiplicities it already gives existence, with a more precise count, when $n$ grows and the fraction of all signed blocks that is used stays away from zero and one. Its size condition misses every fixed multiplicity and, for $3\le k\le7$, every multiplicity as $n$ grows. Section~\ref{sec:results} gives the range.
 
 \head{What the paper proves}
 Our three main theorems concern existence, counting and completion. Theorem~\ref{exist} decides existence, with or without repeated blocks, apart from finitely many triples $(n,v,t)$ for each $k$. Theorem~\ref{count} gives the logarithm of the number of designs without repeated blocks for large $n$, uniformly in $G$, $v$ and $t$. Theorem~\ref{comp} completes a prescribed set of blocks while avoiding a forbidden set. For $t=1$ and large $n$ it says that a partial design in which no pair sees a quotient twice, with at most $\eps_kn$ blocks through each pair, extends to a full design whenever the conditions hold.
@@ -97,7 +97,7 @@ Let $Z_t$ count simple designs on named points and named group elements, with un
 \]
 Here $H_2(p)=-p\log p-(1-p)\log(1-p)$, using natural logarithms. The endpoint counts are one.
 \end{theorem}
-For example, at index one the formula is $\log Z_1=(Fn/h)(\log P-h+1+o(1))$. The simple count includes no quotient by automorphisms of the group or permutations of points. The error in Theorem~\ref{count} concerns the logarithm.
+For example, at admissible multiplicity one the formula is $\log Z_1=(Fn/h)(\log P-h+1+o(1))$. The simple count includes no quotient by automorphisms of the group or permutations of points. The error in Theorem~\ref{count} concerns the logarithm.
 
 Part of Theorems~\ref{exist} and~\ref{count} was known. For admissible multiplicities, Kuperberg, Lovett and Peled \cite[Theorems 2.4 and 2.5]{klp} give existence without repeated blocks and a more precise count when
 \[

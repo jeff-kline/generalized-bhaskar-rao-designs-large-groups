@@ -2,7 +2,7 @@
 
 Jeffery Kline
 
-**Status: draft of version 1.0.0, December 29, 2026, under review.** This repository is private. There is no release and no DOI. Process-separated AI reviews have checked the proofs, including one reading of the whole paper. A second reading of the hardest sections is in progress. No independent human expert has examined the proofs. The [review record](audit/README.md) lists what has been checked. [Read the paper (PDF)](paper/main.pdf).
+**Status: v1.0.0 release candidate, December 29, 2026.** It has no DOI yet. Process-separated AI reviews have checked the proofs; no independent human expert has examined them, and this is not peer review. The [review record](audit/README.md) lists what each review covered and found. [Read the paper (PDF)](paper/main.pdf).
 
 Choose blocks of $k$ points from a set of $v$ points, and give each point of a block an element of a finite group $G$. Two points that share a block then have a quotient there, and we ask that every pair of points see every element of $G$ exactly $t$ times. This is a generalized Bhaskar Rao design. With three points, blocks of size three and $t=1$, existence is the Hall–Paige problem, posed in 1955 and since solved. For blocks of size three on four or more points, [Abel, Combe, Price and Palmer](https://doi.org/10.1016/j.disc.2008.12.003) conjectured that the necessary divisibility and parity conditions are also sufficient. This is the generalized Hall–Paige conjecture.
 
@@ -27,7 +27,7 @@ Not new: for block sizes $k\ge8$, a theorem of Kuperberg, Lovett and Peled cover
 - **Blocks of size four and five.** [Abel, Chan, Combe and Palmer](https://doi.org/10.1007/s10623-010-9477-6).
 - **A fixed group and many points.** The decomposition theorem of Lamken and Wilson, strengthened by Hartmann, in the form of [Chee and coauthors](https://arxiv.org/abs/1401.3925). We also use [Keevash](https://arxiv.org/abs/1802.05900) to partition the remaining supports into designs.
 - **Exactly $k$ points.** [Kline](https://doi.org/10.5281/zenodo.25737881) treats difference matrices over large groups and supplies the local tools.
-- **General existence and counting.** [Kuperberg, Lovett and Peled](https://arxiv.org/abs/1302.4295) treat many regular structures. For fixed $v>k\ge8$ their theorems already give existence, with a more precise count, when the group grows and the fraction of all signed blocks used stays away from zero and one. Their size condition misses every fixed multiplicity and, for $3\le k\le7$, every multiplicity as the group grows. The [comparison](audit/reviews/klp-overlap.md) gives the range and its proof.
+- **General existence and counting.** [Kuperberg, Lovett and Peled](https://arxiv.org/abs/1302.4295) treat many regular structures. For fixed $v>k\ge8$ and admissible multiplicities their theorems already give existence, with a more precise count, when the group grows and the fraction of all signed blocks used stays away from zero and one. Their size condition misses every fixed multiplicity and, for $3\le k\le7$, every multiplicity as the group grows. The [comparison](audit/reviews/klp-overlap.md) gives the range and its proof.
 
 ## What the theorems do not say
 
@@ -37,7 +37,7 @@ Not new: for block sizes $k\ge8$, a theorem of Kuperberg, Lovett and Peled cover
 
 ## Reviews
 
-[audit/README.md](audit/README.md) gives the coverage so far and what no review has covered.
+A fresh Codex examiner read the whole paper and found one local gap, which was repaired and reread. A second fresh examiner tried to break the two hardest sections, on the local constructions and on counting with arbitrarily many points, and found no obstruction. Both are AI reviews. [audit/README.md](audit/README.md) gives the coverage and what no review has covered.
 
 ## Paper
 
