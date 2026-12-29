@@ -1,8 +1,8 @@
 # Release record
 
-**Current verdict: ADMITTED for version 1.0.0**, 29 December 2026 (UTC). Version 1.1.0 is a release candidate and is not yet admitted. Jeffery Kline. Independent expert review is pending. Admission under the [public research standard](https://jeff-kline.github.io/posts/research-program/index.html) is a release decision. It does not certify correctness or priority, and it is not peer review.
+**Current verdict: ADMITTED.** Version 1.1.0, 29 December 2026 (UTC). Version 1.0.0 was admitted on the same day. Jeffery Kline. Independent expert review is pending. Admission under the [public research standard](https://jeff-kline.github.io/posts/research-program/index.html) is a release decision. It does not certify correctness or priority, and it is not peer review.
 
-## Version 1.1.0 (release candidate)
+## Version 1.1.0
 
 29 December 2026 (UTC). This version adds Lean 4 proofs of parts of the paper and a section on them in the paper and in the README. No theorem or proof in the paper changed. The title is unchanged, and the abstract has one new sentence, on Lean. The Lean code is the branch `lean` at commit f0b4568, merged into this version.
 
@@ -12,7 +12,14 @@
 |---|---|---|
 | P1 · Prior work and credit | PASS, bounded | [Rescan](audit/P1-RESCAN-v1.1.md), 29 December 2026. It found no earlier Lean proof on generalized Bhaskar Rao designs. The version makes no new claim of priority. |
 | A1 · Claims and evidence | PASS, AI-reviewed | A fresh AI examiner compared every Lean definition and every listed theorem, and the text about Lean, with the Lean source and the paper: [report](audit/reviews/lean-fidelity-check.md), [dispositions](audit/lean-prose-check.md). It found no defect in the Lean statements. All its findings on wording were addressed. It did not audit every formal proof line by line; the Lean kernel checks those. Theorem 9 and the case of a fixed group with many points enter the formal results as assumptions. |
-| R1 · Reproduction and archive | PENDING the tag | CI run [52619860720](https://github.com/jeff-kline/generalized-bhaskar-rao-designs-large-groups/actions/runs/52619860720) on f0b4568 passed; its axiom report is [`evidence/lean-axioms.txt`](evidence/lean-axioms.txt). `lean/` and `.github/` are the same in this version. The archive is checked after the tag. |
+| R1 · Reproduction and archive | PASS | CI run [52619860720](https://github.com/jeff-kline/generalized-bhaskar-rao-designs-large-groups/actions/runs/52619860720) on f0b4568 passed; its axiom report is [`evidence/lean-axioms.txt`](evidence/lean-axioms.txt). `lean/` and `.github/` are the same in this version. Run [52621451071](https://github.com/jeff-kline/generalized-bhaskar-rao-designs-large-groups/actions/runs/52621451071) built them on `main` before the tag and gave the same axiom report. `make verify` (72 files) and `make paper` pass on the extracted Zenodo archive, and the PDF is byte-identical to the tagged one. `make lean` was not run on the author's laptop; the CI runs are the same build. |
+
+**Publication.**
+- GitHub published v1.1.0 on 29 December 2026 at 21:55 UTC. The annotated tag `v1.1.0` (tag object b655be6, tagger the author's GitHub noreply identity) points to commit 399dabfd952eb99e8406d1a6006bbada654bebbb. [Release](https://github.com/jeff-kline/generalized-bhaskar-rao-designs-large-groups/releases/tag/v1.1.0)
+- Zenodo record 25770756: version DOI [10.5281/zenodo.25770756](https://doi.org/10.5281/zenodo.25770756), registered 21:55 UTC, all versions [10.5281/zenodo.25769143](https://doi.org/10.5281/zenodo.25769143). Title, creator, version v1.1.0, date, license GPL-3.0 and concept record match, and the version DOI resolves.
+- The Zenodo file `jeff-kline/generalized-bhaskar-rao-designs-large-groups-v1.1.0.zip` (629973 bytes, MD5 a8e31464b99c8aba2906a911be18eb57, SHA-256 14a101023de9d235b59458b9760bdbc0c4208ed67b9430f110efd7d7e6d564b9) is byte-identical to the GitHub `zipball/v1.1.0`.
+- `make verify` and `make paper` pass on the extracted Zenodo archive, and the PDF is byte-identical to the tagged one (SHA-256 7debd7ce29714122f6083b6fd8f164ebec7590cd4b4ad1a7997a9a2f9b7044a4).
+- Site entry: not yet updated for version 1.1.0.
 
 ## Version 1.0.0: The generalized Hall–Paige conjecture and Bhaskar Rao designs over large finite groups
 

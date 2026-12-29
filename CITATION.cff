@@ -3,7 +3,12 @@ message: "Please cite this work using the version information below."
 title: "The generalized Hall–Paige conjecture and Bhaskar Rao designs over large finite groups"
 type: software
 version: "1.1.0"
+date-released: 2026-12-29
+doi: "10.5281/zenodo.25770756"
 identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25770756"
+    description: "Version 1.1.0"
   - type: doi
     value: "10.5281/zenodo.25769144"
     description: "Version 1.0.0"

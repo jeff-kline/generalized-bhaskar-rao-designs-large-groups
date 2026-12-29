@@ -2,7 +2,7 @@
 
 Jeffery Kline
 
-**Status: version 1.0.0 admitted 2026-12-29 (UTC). Version 1.1.0, which adds proofs in Lean 4 of parts of the paper, is a release candidate and is not yet admitted.** Tag [`v1.0.0`](https://github.com/jeff-kline/generalized-bhaskar-rao-designs-large-groups/releases/tag/v1.0.0), version DOI [10.5281/zenodo.25769144](https://doi.org/10.5281/zenodo.25769144), all versions [10.5281/zenodo.25769143](https://doi.org/10.5281/zenodo.25769143). The proofs were checked by process-separated AI reviews; no independent human expert has examined them. Admission is a release decision, not peer review. [Read the paper (PDF)](paper/main.pdf) · [Review record](audit/README.md) · [Release record](ADMISSION.md)
+**Status: version 1.1.0 admitted 2026-12-29 (UTC).** Tag [`v1.1.0`](https://github.com/jeff-kline/generalized-bhaskar-rao-designs-large-groups/releases/tag/v1.1.0), version DOI [10.5281/zenodo.25770756](https://doi.org/10.5281/zenodo.25770756), all versions [10.5281/zenodo.25769143](https://doi.org/10.5281/zenodo.25769143). The proofs were checked by process-separated AI reviews; no independent human expert has examined them. Admission is a release decision, not peer review. [Read the paper (PDF)](paper/main.pdf) · [Review record](audit/README.md) · [Release record](ADMISSION.md)
 
 Choose blocks of $k$ points from a set of $v$ points, and label each point of a block with an element of a finite group $G$. A block with labels $g_i,g_j$ on points $i<j$ gives that pair the quotient $g_ig_j^{-1}$. In a generalized Bhaskar Rao design, every pair of points receives every element of $G$ exactly $t$ times. With three points, blocks of size three and $t=1$, existence is the Hall–Paige problem, posed in 1955 and since solved. For blocks of size three on four or more points, [Abel, Combe, Price and Palmer](https://doi.org/10.1016/j.disc.2008.12.003) conjectured that the necessary divisibility and parity conditions are also sufficient. This is the generalized Hall–Paige conjecture.
 
@@ -73,7 +73,7 @@ The paper is [`paper/main.pdf`](paper/main.pdf), built from [`paper/main.tex`](p
 
 ## Citation
 
-Jeffery Kline, *The generalized Hall–Paige conjecture and Bhaskar Rao designs over large finite groups*, version 1.0.0, 2026, [doi:10.5281/zenodo.25769144](https://doi.org/10.5281/zenodo.25769144). All versions: [doi:10.5281/zenodo.25769143](https://doi.org/10.5281/zenodo.25769143). See the [citation metadata](CITATION.cff) and [correction policy](CORRECTIONS.md).
+Jeffery Kline, *The generalized Hall–Paige conjecture and Bhaskar Rao designs over large finite groups*, version 1.1.0, 2026, [doi:10.5281/zenodo.25770756](https://doi.org/10.5281/zenodo.25770756). All versions: [doi:10.5281/zenodo.25769143](https://doi.org/10.5281/zenodo.25769143). See the [citation metadata](CITATION.cff) and [correction policy](CORRECTIONS.md).
 
 ## License
 
