@@ -13,8 +13,6 @@ their natural order; the group `G` is written multiplicatively.
 
 @[expose] public section
 
-open scoped Classical
-
 namespace GBRD
 
 /-- A signed block (Section 2): a `k`-subset of the points with potentials in `G`, up to common
@@ -53,6 +51,9 @@ theorem normalize (S : Finset (Fin v)) (hS : S.card = k) (g : Fin v → G) :
 /-- The block `b` uses the tag `(ij, x)` (Section 2). Only read for `i < j`. -/
 def SBlock.Uses (b : SBlock k v G) (i j : Fin v) (x : G) : Prop :=
   i ∈ b.supp ∧ j ∈ b.supp ∧ b.pot i * (b.pot j)⁻¹ = x
+
+noncomputable instance (b : SBlock k v G) (i j : Fin v) (x : G) : Decidable (b.Uses i j x) :=
+  Classical.propDecidable _
 
 /-- A design of multiplicity `t`, repeated blocks allowed: `μ b` copies of each signed block,
 and every tag is used `t` times (Section 2). -/
