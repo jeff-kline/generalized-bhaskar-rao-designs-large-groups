@@ -12,13 +12,13 @@ If no block may be repeated, up to common right translation of its labels, the s
 
 ## What is new
 
-For blocks of size three, earlier work settles the question exactly for many classes of groups, including all abelian groups and all supersolvable groups. For a fixed group and many points, existence follows from general decomposition theorems. What was missing was a theorem for groups of growing order with no assumption on their structure. Below, $k\ge3$ is fixed, $v>k$ is the number of points and $n=|G|$. The admissibility conditions are the two divisibility conditions and the parity condition of Section 2.
+For blocks of size three, earlier work settles the question exactly for many classes of groups, including all abelian groups and all supersolvable groups. For a fixed group and many points, existence follows from general decomposition theorems. What was missing for blocks of size three was a theorem for groups of growing order with no assumption on their structure. Below, $k\ge3$ is fixed, $v>k$ is the number of points and $n=|G|$. The admissibility conditions are the two divisibility conditions and the parity condition of Section 2.
 
 - **Existence (Theorem 1, principal result).** There is a constant $C_k$ such that, whenever at least one of $n$, $v$, $t$ is at least $C_k$, a design exists exactly when $t$ is admissible. Without repeated blocks this holds for every admissible $t$ up to $\binom{v-2}{k-2}n^{k-2}$. For $k=3$ this gives the generalized Hall–Paige conjecture for all sufficiently large groups.
-- **Counting (Theorem 2).** As $n$ grows, the logarithm of the number of designs without repeated blocks is determined, uniformly in the group, the number of points and the index.
-- **Completion (Theorem 3).** For large $n$, a sufficiently small set of prescribed blocks extends to a design that also avoids a prescribed set of forbidden blocks.
+- **Counting (Theorem 2).** As $n$ grows, the logarithm of the number of designs without repeated blocks is determined, uniformly in the group, the number of points and the multiplicity $t$.
+- **Completion (Theorem 3).** Let $n$ be large and let $t$ be admissible and at most half the obvious limit. A set of prescribed blocks extends to a design without repeated blocks if it uses at most $\varepsilon_knt$ blocks through each pair of points and no quotient more than $t$ times at any pair. The design can also avoid a set of forbidden blocks that contains at most a fraction $\varepsilon_k$ of the blocks giving any one quotient at any pair. For larger $t$ the roles of the two sets are exchanged.
 
-Not new: for block sizes $k\ge8$, a theorem of Kuperberg, Lovett and Peled covers part of the range of Theorems 1 and 2 at high density; see below. For a fixed group and many points, existence with repeated blocks allowed is an application of known decomposition theorems (Section 7). The local tools come from the author's [paper on difference matrices](https://doi.org/10.5281/zenodo.25737881), which treats the case $v=k$. The reading of designs with $t=1$ as group divisible designs is well known. Novelty is claimed only relative to the sources searched: we found no earlier theorem with one threshold for all $v>k$ and all $t$, and no earlier logarithmic count or completion theorem for these designs. See [the prior-work record](audit/P1-SEARCH-LOG.md).
+Not new: for block sizes $k\ge8$, a theorem of Kuperberg, Lovett and Peled covers part of the range of Theorems 1 and 2 at high density; see below. For a fixed group and many points, existence with repeated blocks allowed is an application of known decomposition theorems (Section 7). The local tools come from the author's [paper on difference matrices](https://doi.org/10.5281/zenodo.25737881), which treats the case $v=k$. The reading of designs with $t=1$ as group divisible designs is well known. Novelty is claimed only relative to the sources searched: we found no earlier theorem with one threshold for all $v>k$ and all $t$, no earlier count outside the range of Kuperberg, Lovett and Peled, and no earlier completion theorem for these designs. See [the prior-work record](audit/P1-SEARCH-LOG.md).
 
 ## Earlier work
 
@@ -31,8 +31,8 @@ Not new: for block sizes $k\ge8$, a theorem of Kuperberg, Lovett and Peled cover
 
 ## What the theorems do not say
 
-- The results are asymptotic. No usable bound on the order of $G$ is given, and no particular small group is settled.
-- The generalized Hall–Paige conjecture remains unproved here for finitely many triples $(n,v,t)$.
+- The results are asymptotic. No explicit threshold is given for $n$, $v$ or $t$, so the theorems do not settle any particular small case.
+- The generalized Hall–Paige conjecture is not proved here for a finite set of triples $(n,v,t)$, which we do not determine.
 - The counts are logarithmic, not asymptotic counts.
 
 ## Reviews
