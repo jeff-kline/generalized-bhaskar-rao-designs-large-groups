@@ -135,7 +135,7 @@ def Realization (k : ℕ) : Prop :=
       ∃ B : Finset (SBlock k v G), Disjoint B V ∧
         ∀ i j : Fin v, i < j → ∀ x : G, (B.filter (fun b => b.Uses i j x)).card = y i j x
 
-/-- Simple designs over each fixed group for all large `v` (the conclusion of Section 7 for large
+/-- Simple designs over each fixed group for all large `v` (the simple-design conclusion of Section 7 for large
 `v`). It is not proved in this formalization; theorems that need it take it as a hypothesis. -/
 def BoundedGroups (k : ℕ) : Prop :=
   ∀ (G : Type) [Group G] [Fintype G], ∃ v₀ : ℕ, ∀ v : ℕ, v₀ ≤ v → k < v →

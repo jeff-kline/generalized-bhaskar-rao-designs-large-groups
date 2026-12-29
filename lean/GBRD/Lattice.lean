@@ -29,7 +29,7 @@ noncomputable def abClass (x : G) : Additive (Group.Abelianization G) :=
   Additive.ofMul (Group.Abelianization.of x)
 
 /-- The tests (3) of Section 4, for integer demands. Only `y i j` with `i < j` is read. The last
-one says that the total of the demanded labels is zero in `A / 2A`. -/
+one, imposed for odd `k`, says that the total of the demanded labels is zero in `A / 2A`. -/
 def PassesTests (k : ℕ) (y : Fin v → Fin v → G → ℤ) : Prop :=
   (∀ p : Fin v, ((k - 1 : ℕ) : ℤ) ∣
       ∑ i, ∑ j, if i < j ∧ (i = p ∨ j = p) then ∑ x, y i j x else 0) ∧

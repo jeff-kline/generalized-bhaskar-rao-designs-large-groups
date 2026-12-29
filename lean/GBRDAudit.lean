@@ -1,7 +1,7 @@
 -- SPDX-License-Identifier: GPL-3.0-only
 import GBRD
 
--- One #print axioms line per public theorem. CI fails on any axiom beyond
+-- One #print axioms line for each main theorem and for selected helpers. CI fails on any axiom beyond
 -- propext, Classical.choice and Quot.sound.
 #print axioms GBRD.SBlock.toPair_injective
 #print axioms GBRD.normalize

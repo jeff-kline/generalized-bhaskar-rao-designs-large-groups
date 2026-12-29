@@ -7,7 +7,7 @@ public import Mathlib
 # The algebraic core of the integral theorem
 
 `E i j x` is the class of the tag with pair `ij` and quotient `x` in an abelian group in which every
-signed block vanishes. The main result `total_vanishes` says that the constant target `t` vanishes
+signed block vanishes. The main result `Vanishing.total` says that the constant target `t` vanishes
 there as soon as `t` is admissible. Section 7 of the paper ("Repetitions") uses this statement;
 the argument for the nonidentity quotients is a shorter one that works for all `v ≥ k + 1`.
 -/
