@@ -7,7 +7,7 @@
 | Gate | Status | Evidence and limits |
 |---|---|---|
 | P1 · Prior work and credit | PENDING | No search of earlier work has been completed for this paper. No statement of priority is made until it is. |
-| A1 · Claims and evidence | PENDING | [Review record](audit/README.md). One reading of the whole paper by a fresh AI examiner found one local gap, which was repaired and reread. The hypotheses of the imported theorems were checked against their sources by the author of the draft. A second reading of the hardest sections is in progress, and the front matter has had no cold claims check. No independent human expert has examined the proofs. |
+| A1 · Claims and evidence | PENDING | [Review record](audit/README.md). One reading of the whole paper by a fresh AI examiner found one local gap, which was repaired and reread. The hypotheses of the imported theorems were checked against their sources by Codex, which also drafted the proofs. A second reading of the hardest sections is in progress, and the front matter has had no cold claims check. No independent human expert has examined the proofs. |
 | R1 · Reproduction and archive | PARTIAL | [Build and evidence](VERIFICATION.md), [citation](CITATION.cff), [correction policy](CORRECTIONS.md) and [license](LICENSE). [Manifest](MANIFEST.sha256). There is no tag, archive or DOI. |
 
 **Prose.** The author approved the title on 29 December 2026, in a dated entry kept with the release workspace. The abstract, the introduction and the other text have not yet been approved.
