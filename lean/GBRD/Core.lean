@@ -150,7 +150,7 @@ theorem sum_two_torsion (φ : G → Q) (hφ : ∀ x y, φ (x * y) = φ x + φ y)
     (h2 : ∀ x, 2 • φ x = 0) (h4 : 4 ∣ Fintype.card G) : ∑ x, φ x = 0 := by
   let A : AddSubgroup Q := (nsmulAddMonoidHom (α := Q) 2).ker
   have hA : ∀ a : A, 2 • a = 0 := fun a => Subtype.ext a.2
-  letI : Module (ZMod 2) A := AddCommGroup.zmodModule hA
+  let _ : Module (ZMod 2) A := AddCommGroup.zmodModule hA
   let φ' : G → A := fun x => ⟨φ x, h2 x⟩
   have key : ∑ x, φ' x = 0 := by
     rw [← Module.forall_dual_apply_eq_zero_iff (ZMod 2)]
@@ -178,6 +178,7 @@ structure Vanishing (k : ℕ) (E : V → V → G → Q) : Prop where
 
 variable {k : ℕ} {E : V → V → G → Q}
 
+omit [Fintype V] in
 /-- One block with arbitrary potentials at two points and trivial ones elsewhere. -/
 theorem Vanishing.two (h : Vanishing k E) (hk : 3 ≤ k) {R : Finset V} (hR : R.card = k - 2)
     {i j : V} (hi : i ∉ R) (hj : j ∉ R) (hij : i ≠ j) (x y : G) :
@@ -234,6 +235,7 @@ theorem Vanishing.dev_mul (h : Vanishing k E) (hk : 3 ≤ k) (hv : k + 1 ≤ Fin
   rw [← e]
   abel
 
+omit [Fintype V] in
 theorem Vanishing.dev_sum (h : Vanishing k E) (hk : 3 ≤ k) {R : Finset V} (hR : R.card = k - 2)
     {i j : V} (hi : i ∉ R) (hj : j ∉ R) (hij : i ≠ j) (x : G) :
     dev E i j x + ∑ l ∈ R, dev E i l x = 0 := by
@@ -293,8 +295,7 @@ theorem Vanishing.dev_const (h : Vanishing k E) (hk : 3 ≤ k) (hv : k + 1 ≤ F
 
 /-- Four-term relation for the identity quotients. -/
 theorem Vanishing.four (h : Vanishing k E) (hk : 3 ≤ k) (hv : k + 2 ≤ Fintype.card V)
-    {i j a b : V} (hij : i ≠ j) (hab : a ≠ b) (hia : i ≠ a) (hib : i ≠ b) (hja : j ≠ a)
-    (hjb : j ≠ b) : E i a 1 - E j a 1 = E i b 1 - E j b 1 := by
+    {i j a b : V} (hia : i ≠ a) (hib : i ≠ b) (hja : j ≠ a) (hjb : j ≠ b) : E i a 1 - E j a 1 = E i b 1 - E j b 1 := by
   obtain ⟨R, hR, hA⟩ := exists_avoid ({i, j, a, b} : Finset V) (k - 2)
     (by have := card_le_four (a := i) (b := j) (c := a) (d := b); omega)
   have hi := hA i (by simp)
@@ -334,7 +335,7 @@ theorem Vanishing.unsigned (h : Vanishing k E) (hk : 3 ≤ k) (hv : k + 2 ≤ Fi
     rw [this]
     by_cases hb : b = s i
     · rw [hb]
-    · exact h.four hk hv hio hb hbi.symm (hs1 i).symm hbo.symm (hs2 i).symm
+    · exact h.four hk hv hbi.symm (hs1 i).symm hbo.symm (hs2 i).symm
   let p := s o
   have hpo : p ≠ o := hs1 o
   let B : Q := E o p 1 - u p

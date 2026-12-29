@@ -73,7 +73,7 @@ theorem mkQ_expand (f : Fin v × Fin v × G → ℤ) :
     rw [Finset.sum_apply, sum_eq_single q]
     · simp
     · intro p _ hp
-      simp [Pi.single_apply, hp.symm]
+      simp [hp.symm]
     · simp
   conv_lhs => rw [h]
   rw [map_sum, Fintype.sum_prod_type]
@@ -93,6 +93,7 @@ theorem pairSum_univ_form {Q : Type*} [AddCommGroup Q] (S : Finset (Fin v))
   refine sum_congr rfl fun j hj => ?_
   simp [hi, hj]
 
+omit [Fintype G] in
 theorem mkQ_blockVec (b : SBlock k v G) : (blockSpan k v G).mkQ (blockVec b) = 0 := by
   rw [Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
   exact Submodule.subset_span ⟨b, rfl⟩
