@@ -19,4 +19,4 @@ The primary object is a proof. The release has no numerical experiment or comput
 - Zenodo record 25769144: version DOI [10.5281/zenodo.25769144](https://doi.org/10.5281/zenodo.25769144), all versions [10.5281/zenodo.25769143](https://doi.org/10.5281/zenodo.25769143). Title, creator, version v1.0.0, date, license GPL-3.0 and status match, and both DOIs resolve. DataCite registered the version DOI at 20:59 UTC.
 - The Zenodo file `jeff-kline/generalized-bhaskar-rao-designs-large-groups-v1.0.0.zip` (555740 bytes, MD5 3507f2f6f83b492e8a5c4bf828eca5a7, SHA-256 fd333ac65df1d62fb52cba84a86f15c731a09a65bf17b4debb2fccfabfa22ed4) is byte-identical to the GitHub `zipball/v1.0.0`, downloaded after the release.
 - `make verify` and `make paper` pass on the extracted Zenodo archive, and the PDF is byte-identical to the tagged one (SHA-256 79fbb0db3b8d711fde05faba6af6bf772cd9ae03105a8357b4ce9afce34ccdd1).
-- Site entry: not yet made.
+- Site entry: added to [jeff-kline.github.io](https://jeff-kline.github.io/#project-generalized-bhaskar-rao-designs-large-groups) on 29 December 2026, commit 8ef0175, with the author's approval of the text.
