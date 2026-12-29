@@ -2,6 +2,7 @@
 module
 
 public import GBRD.Definitions
+public import GBRD.Core
 public import GBRD.Necessity
 public import GBRD.Complement
 public import GBRD.Integral

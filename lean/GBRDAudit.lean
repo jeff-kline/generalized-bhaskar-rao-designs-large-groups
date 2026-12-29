@@ -17,6 +17,8 @@ import GBRD
 #print axioms GBRD.isSimpleDesign_P_iff
 #print axioms GBRD.card_simpleDesign_symm
 #print axioms GBRD.card_simpleDesign_endpoints
+#print axioms GBRD.Core.Vanishing.total
+#print axioms GBRD.exists_isIntDesign
 #print axioms GBRD.integral_theorem
 #print axioms GBRD.eventually_isDesign_iff
 #print axioms GBRD.theorem_three_low
