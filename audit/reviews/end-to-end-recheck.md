@@ -30,3 +30,15 @@ Line references in the first column refer to the revised sources. DM denotes the
 | `count.tex` 48 | Successive reserves and parking | **Resolved.** Bounded incidence excludes O_k(n/(log n)⁵) bases per pair, so at least 0.98n remain for parking once n is large. Since T = o(n), the prescribed parking sizes in lines 50–67 fit, including v = k+1. Distinct bases imply disjoint clones even for t = 1. Thus the active counts subtract exactly B_e+q_eT−z_e and the parking argument in revised local lines 48–50 applies. |
 
 **Coverage and limits.** This recheck concerns only these changes and the cited inputs to the repaired arguments. It leaves the wider external-source checks, other files and any newly compiled PDF outside its scope. The original report remains unchanged. The recheck used local text, hashes and an in-memory comparison, with no numerical search. It took under two minutes within a two-minute wall and ten-CPU-second allocation. Aggregate CPU time was not measured.
+
+## Addendum, 29 December 2026 UTC
+
+**VERIFIED for the revised passages at commit `f3e58a48dbed03af791f623bbb5abd9056d75329` and for the separate notation change in patch 007.** I read the passages in context directly from that commit using `git show` and hashed the complete committed file contents. All three hashes match the corresponding sources in the patch 001 recheck above.
+
+| Committed source and lines | SHA-256 | Disposition |
+|---|---|---|
+| `paper/lattice.tex` 29–33 | `ab73c6e5668346a0582e8add5f0b887cf5d543eafa00d0dc5b4987f5b80a4981` | Lemma 4 conditions on the unused endpoints before rejection. The four-support union bound closes the earlier gap. |
+| `paper/local.tex` 29, 31, 41, 44 | `d3b5c9a4d1c78aeb7b6e93868b4cd854df626c840ff1a50daad3e5bd34a45e0e` | Lemma 6 retains the concentration and load estimates. Lemma 7 states the large-order and clone assumptions and bounds the exclusions in both class-size regimes. |
+| `paper/count.tex` 26, 48 | `eb85c3bbde8ac0a1f355f5238ec9ef6b89c63177abe9d38cc26a9be8030b5cf0` | The entropy candidate set allows repeated projections. The successive reservations and parking use disjoint bases, including at multiplicity one. Both clarifications stand. |
+
+**Patch 007.** The committed line 44 uses τ. Replacing its four occurrences by ρ₀ in memory produced exactly `review-work/math2/paper/local.tex`, SHA-256 `7e5c7623810c34a1676998aaaf9b674f8cc1bcdcaec4f734a4ff468b89b76cc7`. The definition ρ₀ = q³, the class threshold, the hole cap and the exclusion bound all use the same value as before. The separate τ in Lemma 6 is untouched. This change in `patches/007.patch` (SHA-256 `0e323112eca4ced54e3606b735905ec0fe6795bdfb527428daca2f6c8f7012ff`) has no mathematical effect.

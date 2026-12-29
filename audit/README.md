@@ -6,6 +6,10 @@ All reviews listed here were made by AI systems. No independent human expert has
 
 A fresh Codex examiner, 29 December 2026, read the 18-page draft from start to finish without seeing the notes or the earlier reports: [report](reviews/end-to-end-reading.md). It found one local gap, in the avoidance clause of Lemma 4, and asked for clarifications in the reserve lemma, the rounding argument and the counting section. No theorem statement changed. The repairs are in commit f3e58a4, and the same examiner reread all of them and found no remaining issue: [recheck](reviews/end-to-end-recheck.md). The abstract, the introduction and the plan of the paper were rewritten after that reading. Codex, the author of the draft, checked their mathematics and its corrections were applied.
 
+## Check of the imported results
+
+Codex, the author of the draft, 29 December 2026, compared every imported theorem with its source and listed where the paper verifies each hypothesis: [report](reviews/inputs-check.md). It covers the decomposition theorem of Lamken, Wilson and Hartmann, Keevash's theorem, the difference-matrix paper and the statement and credit of the generalized Hall–Paige conjecture. It found no missing hypothesis.
+
 ## Checks of the working notes
 
 Codex, 29 December 2026, one section at a time, each conditional on the interfaces it states. These are checks of the notes, not of the assembled paper. The reports are in [inputs/modular](inputs/modular): absorber, greedy, uniform, martingale, depleted, quotas, lattice, global, core and horizon. The disposition of each finding will be added here before the version becomes a candidate.
@@ -16,7 +20,7 @@ Claude answered nine single questions from Codex on steps of the argument, by ha
 
 ## Not yet covered
 
-- The imported theorems have not been checked against their sources, hypothesis by hypothesis.
+- The proofs of the imported theorems themselves were not examined.
 - No search of earlier work has been completed for this paper.
 - The front matter, the README and the records have had no cold claims check.
 

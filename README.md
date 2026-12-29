@@ -2,7 +2,7 @@
 
 Jeffery Kline
 
-**Status: draft of version 1.0.0, December 29, 2026, under review.** This repository is private. There is no release and no DOI. Process-separated AI reviews have checked the proofs, including one reading of the whole paper. A check of the imported theorems and a search of earlier work are in progress. No independent human expert has examined the proofs. The [review record](audit/README.md) lists what has been checked. [Read the paper (PDF)](paper/main.pdf).
+**Status: draft of version 1.0.0, December 29, 2026, under review.** This repository is private. There is no release and no DOI. Process-separated AI reviews have checked the proofs, including one reading of the whole paper. A second reading of the hardest sections and a search of earlier work are in progress. No independent human expert has examined the proofs. The [review record](audit/README.md) lists what has been checked. [Read the paper (PDF)](paper/main.pdf).
 
 Choose blocks of $k$ points from a set of $v$ points, and give each point of a block an element of a finite group $G$. Two points that share a block then have a quotient there, and we ask that every pair of points see every element of $G$ exactly $t$ times. This is a generalized Bhaskar Rao design. With three points, blocks of size three and $t=1$, existence is the Hall–Paige problem, posed in 1955 and since solved. For blocks of size three on four or more points, [Abel, Combe, Price and Palmer](https://doi.org/10.1016/j.disc.2008.12.003) conjectured that the necessary divisibility and parity conditions are also sufficient. This is the generalized Hall–Paige conjecture.
 
