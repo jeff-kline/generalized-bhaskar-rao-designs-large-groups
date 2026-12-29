@@ -10,6 +10,6 @@
 | A1 · Claims and evidence | PENDING | [Review record](audit/README.md). Sections of the working notes were checked separately. The assembled paper has not yet been read from start to finish by a fresh reader, and the imported theorems have not yet been checked against their sources. |
 | R1 · Reproduction and archive | PARTIAL | [Build and evidence](VERIFICATION.md), [citation](CITATION.cff), [correction policy](CORRECTIONS.md) and [license](LICENSE). [Manifest](MANIFEST.sha256). There is no tag, archive or DOI. |
 
-**Prose.** The author has not yet approved the title, the abstract or any other wording.
+**Prose.** The author approved the title on 29 December 2026, in a dated entry kept with the release workspace. The abstract, the introduction and the other text have not yet been approved.
 
 The primary object is a proof. The release has no numerical experiment or computer certificate. The repository is private to the author.
