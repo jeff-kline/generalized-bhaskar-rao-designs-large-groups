@@ -2,7 +2,7 @@
 
 Jeffery Kline
 
-**Status: draft of version 1.0.0, December 29, 2026, under review.** This repository is private. There is no release and no DOI. Process-separated AI reviews have checked the proofs, including one reading of the whole paper. A second reading of the hardest sections and a search of earlier work are in progress. No independent human expert has examined the proofs. The [review record](audit/README.md) lists what has been checked. [Read the paper (PDF)](paper/main.pdf).
+**Status: draft of version 1.0.0, December 29, 2026, under review.** This repository is private. There is no release and no DOI. Process-separated AI reviews have checked the proofs, including one reading of the whole paper. A second reading of the hardest sections is in progress. No independent human expert has examined the proofs. The [review record](audit/README.md) lists what has been checked. [Read the paper (PDF)](paper/main.pdf).
 
 Choose blocks of $k$ points from a set of $v$ points, and give each point of a block an element of a finite group $G$. Two points that share a block then have a quotient there, and we ask that every pair of points see every element of $G$ exactly $t$ times. This is a generalized Bhaskar Rao design. With three points, blocks of size three and $t=1$, existence is the Hall–Paige problem, posed in 1955 and since solved. For blocks of size three on four or more points, [Abel, Combe, Price and Palmer](https://doi.org/10.1016/j.disc.2008.12.003) conjectured that the necessary divisibility and parity conditions are also sufficient. This is the generalized Hall–Paige conjecture.
 
@@ -12,17 +12,22 @@ If no block may be repeated, up to common right translation of its labels, the s
 
 ## What is new
 
-This section is provisional until the search of earlier work is complete. Below, $k\ge3$ is fixed, $v>k$ is the number of points and $n=|G|$. The admissibility conditions are the two divisibility conditions and the parity condition of Section 2.
+For blocks of size three, earlier work settles the question exactly for many classes of groups, including all abelian groups and all supersolvable groups. For a fixed group and many points, existence follows from general decomposition theorems. What was missing was a theorem for groups of growing order with no assumption on their structure. Below, $k\ge3$ is fixed, $v>k$ is the number of points and $n=|G|$. The admissibility conditions are the two divisibility conditions and the parity condition of Section 2.
 
 - **Existence (Theorem 1, principal result).** There is a constant $C_k$ such that, whenever at least one of $n$, $v$, $t$ is at least $C_k$, a design exists exactly when $t$ is admissible. Without repeated blocks this holds for every admissible $t$ up to $\binom{v-2}{k-2}n^{k-2}$. For $k=3$ this gives the generalized Hall–Paige conjecture for all sufficiently large groups.
 - **Counting (Theorem 2).** As $n$ grows, the logarithm of the number of designs without repeated blocks is determined, uniformly in the group, the number of points and the index.
 - **Completion (Theorem 3).** For large $n$, a sufficiently small set of prescribed blocks extends to a design that also avoids a prescribed set of forbidden blocks.
 
-Not new: for a fixed group and many points, existence with repeated blocks allowed is an application of known decomposition theorems (Section 7). The local tools come from the author's [paper on difference matrices](https://doi.org/10.5281/zenodo.25737881), which treats the case $v=k$.
+Not new: for a fixed group and many points, existence with repeated blocks allowed is an application of known decomposition theorems (Section 7). The local tools come from the author's [paper on difference matrices](https://doi.org/10.5281/zenodo.25737881), which treats the case $v=k$. The reading of designs with $t=1$ as group divisible designs is well known. Novelty is claimed only relative to the sources searched: we found no earlier theorem with one threshold for all $v>k$ and all $t$, and no earlier logarithmic count or completion theorem for these designs. See [the prior-work record](audit/P1-SEARCH-LOG.md).
 
 ## Earlier work
 
-To be completed from the search record. The paper relies on [Nelson](https://doi.org/10.1016/j.disc.2018.11.003) for the statement and status of the generalized Hall–Paige conjecture, due to [Abel, Combe, Price and Palmer](https://doi.org/10.1016/j.disc.2008.12.003), on the theorem of Lamken, Wilson and Hartmann in the form of [Chee and coauthors](https://arxiv.org/abs/1401.3925), on [Keevash](https://arxiv.org/abs/1802.05900) for large sets of designs, and on [Kline](https://doi.org/10.5281/zenodo.25737881) for difference matrices.
+- **The conjecture.** [Abel, Combe, Price and Palmer](https://doi.org/10.1016/j.disc.2008.12.003) conjectured that the necessary conditions are sufficient for blocks of size three, as reported by [Nelson](https://doi.org/10.1016/j.disc.2018.11.003), whose formulation we use.
+- **Exact results for blocks of size three.** [Ge, Greig, Seberry and Seberry](https://doi.org/10.1007/s00373-007-0728-x) settled abelian groups. Abel, Combe, Nelson and Palmer settled [supersolvable groups and solvable groups of order prime to three](https://doi.org/10.1007/s10623-012-9646-x) and [groups of order $2^a3^b$](https://doi.org/10.1016/j.disc.2017.07.023). Nelson summarizes these and adds further groups.
+- **Blocks of size four and five.** [Abel, Chan, Combe and Palmer](https://doi.org/10.1007/s10623-010-9477-6).
+- **A fixed group and many points.** The decomposition theorem of Lamken and Wilson, strengthened by Hartmann, in the form of [Chee and coauthors](https://arxiv.org/abs/1401.3925). We also use [Keevash](https://arxiv.org/abs/1802.05900) to partition the remaining supports into designs.
+- **Exactly $k$ points.** [Kline](https://doi.org/10.5281/zenodo.25737881) treats difference matrices over large groups and supplies the local tools.
+- **General existence and counting.** [Kuperberg, Lovett and Peled](https://arxiv.org/abs/1302.4295) treat many regular structures. Their size condition fails when $v$ and $t$ are fixed and the group grows.
 
 ## What the theorems do not say
 

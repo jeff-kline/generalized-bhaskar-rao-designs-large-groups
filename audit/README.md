@@ -10,6 +10,10 @@ A fresh Codex examiner, 29 December 2026, read the 18-page draft from start to f
 
 Codex, which also drafted the proofs, 29 December 2026, compared every imported theorem with its source and listed where the paper verifies each hypothesis: [report](reviews/inputs-check.md). It covers the decomposition theorem of Lamken, Wilson and Hartmann, Keevash's theorem, the difference-matrix paper and the statement and credit of the generalized Hall–Paige conjecture. It found no missing hypothesis.
 
+## Search of earlier work
+
+Codex, 29 December 2026: [search record](P1-SEARCH-LOG.md). We search for and credit papers and preprints (journals, arXiv, Hexagon, aiXiv), and repositories or archives devoted to a result that the searches we log can find. When we find an earlier result anywhere else, such as a note inside a larger repository, we credit it, say where it appears and how we found it. We do not undertake to search for such results, and our novelty statements do not cover them.
+
 ## Checks of the working notes
 
 Codex, 29 December 2026, one section at a time, each conditional on the interfaces it states. These are checks of the notes, not of the assembled paper. The reports are in [inputs/modular](inputs/modular): absorber, greedy, uniform, martingale, depleted, quotas, lattice, global, core and horizon. The disposition of each finding will be added here before the version becomes a candidate.
@@ -21,7 +25,6 @@ Claude answered nine single questions from Codex on steps of the argument, by ha
 ## Not yet covered
 
 - The proofs of the imported theorems themselves were not examined.
-- No search of earlier work has been completed for this paper.
 - The front matter, the README and the records have had no cold claims check.
 
 ## Redaction

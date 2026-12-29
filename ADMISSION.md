@@ -6,7 +6,7 @@
 
 | Gate | Status | Evidence and limits |
 |---|---|---|
-| P1 · Prior work and credit | PENDING | No search of earlier work has been completed for this paper. No statement of priority is made until it is. |
+| P1 · Prior work and credit | PENDING | [Search record](audit/P1-SEARCH-LOG.md), 29 December 2026. No earlier uniform theorem for growing groups, and no earlier logarithmic count or completion theorem for these designs, was found in the sources searched. MathSciNet and zbMATH were not searched. To be repeated within 7 days before a tag. |
 | A1 · Claims and evidence | PENDING | [Review record](audit/README.md). One reading of the whole paper by a fresh AI examiner found one local gap, which was repaired and reread. The hypotheses of the imported theorems were checked against their sources by Codex, which also drafted the proofs. A second reading of the hardest sections is in progress, and the front matter has had no cold claims check. No independent human expert has examined the proofs. |
 | R1 · Reproduction and archive | PARTIAL | [Build and evidence](VERIFICATION.md), [citation](CITATION.cff), [correction policy](CORRECTIONS.md) and [license](LICENSE). [Manifest](MANIFEST.sha256). There is no tag, archive or DOI. |
 
