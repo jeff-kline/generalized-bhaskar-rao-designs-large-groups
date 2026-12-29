@@ -8,7 +8,7 @@ After publication, report a correction through the repository issue tracker and 
 
 - 1.0.0: release candidate prepared 29 December 2026. This version has not been released or archived.
 
-Corrections made before the first release are listed in the [review record](audit/README.md).
+The [review record](audit/README.md) links the corrections made to the proofs before the first release and their recheck.
 
 ## Preservation
 
