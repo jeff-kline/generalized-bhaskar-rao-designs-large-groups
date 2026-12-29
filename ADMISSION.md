@@ -1,8 +1,20 @@
 # Release record
 
-**Current verdict: ADMITTED.** Version 1.0.0, 29 December 2026 (UTC). Jeffery Kline. Independent expert review is pending. Admission under the [public research standard](https://jeff-kline.github.io/posts/research-program/index.html) is a release decision. It does not certify correctness or priority, and it is not peer review.
+**Current verdict: ADMITTED for version 1.0.0**, 29 December 2026 (UTC). Version 1.1.0 is a release candidate and is not yet admitted. Jeffery Kline. Independent expert review is pending. Admission under the [public research standard](https://jeff-kline.github.io/posts/research-program/index.html) is a release decision. It does not certify correctness or priority, and it is not peer review.
 
-## The generalized Hall–Paige conjecture and Bhaskar Rao designs over large finite groups
+## Version 1.1.0 (release candidate)
+
+29 December 2026 (UTC). This version adds Lean 4 proofs of parts of the paper and a section on them in the paper and in the README. No theorem or proof in the paper changed. The title and the abstract are unchanged. The Lean code is the branch `lean` at commit f0b4568, merged into this version.
+
+**Prose.** On 29 December 2026 (UTC) the author approved the coverage table, the text and bullets of the README section on formal verification, the new bullet in *What is new*, and the paper's section on formal verification. The dated entry is kept with the release workspace. The sentence on Lean under Role of AI is the author's standard text.
+
+| Gate | Status | Evidence and limits |
+|---|---|---|
+| P1 · Prior work and credit | PASS, bounded | [Rescan](audit/P1-RESCAN-v1.1.md), 29 December 2026. It found no earlier Lean proof on generalized Bhaskar Rao designs. The version makes no new claim of priority. |
+| A1 · Claims and evidence | PASS, AI-reviewed | A fresh AI examiner compared every Lean definition and every listed theorem, and the text about Lean, with the Lean source and the paper: [report](audit/reviews/lean-fidelity-check.md), [dispositions](audit/lean-prose-check.md). It found no defect in the Lean statements. All its findings on wording were addressed. It did not audit every formal proof line by line; the Lean kernel checks those. Theorem 9 and the case of a fixed group with many points enter the formal results as assumptions. |
+| R1 · Reproduction and archive | PENDING the tag | CI run [52619860720](https://github.com/jeff-kline/generalized-bhaskar-rao-designs-large-groups/actions/runs/52619860720) on f0b4568 passed; its axiom report is [`evidence/lean-axioms.txt`](evidence/lean-axioms.txt). `lean/` and `.github/` are the same in this version. The archive is checked after the tag. |
+
+## Version 1.0.0: The generalized Hall–Paige conjecture and Bhaskar Rao designs over large finite groups
 
 | Gate | Status | Evidence and limits |
 |---|---|---|

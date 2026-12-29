@@ -34,7 +34,13 @@ Codex, 29 December 2026, one section at a time, each conditional on the interfac
 
 Claude answered nine single questions from Codex on steps of the argument, by hand, from the statement in each question alone. The questions and answers are in [inputs/exchange/spot-checks.md](inputs/exchange/spot-checks.md). Answer 006 asked whether the rounding argument in the difference-matrix paper ever routes a correction through a fixed intermediate label. The later [inputs check](reviews/inputs-check.md) and [second reading](reviews/second-reading.md) address this: the argument splits and triangulates the walk before translating each short cycle separately.
 
+## Lean statements and the text about them
+
+A fresh Claude (Sonnet) examiner, 29 December 2026 (UTC), compared the Lean definitions and theorems added in version 1.1.0 with the paper, and the text about Lean with the Lean source: [report](reviews/lean-fidelity-check.md), [dispositions](lean-prose-check.md). It found no defect in the Lean statements and several faults of wording, which were addressed. The [rescan of earlier work](P1-RESCAN-v1.1.md) for this version is separate.
+
 ## Not yet covered
+
+- Theorem 9 and the case of a fixed group with many points are assumptions in the Lean files. Their proofs rest on the readings above.
 
 - The reviews used the imported theorems as inputs. They checked selected constructions and adaptations from the difference-matrix paper but did not verify all the imported proofs.
 

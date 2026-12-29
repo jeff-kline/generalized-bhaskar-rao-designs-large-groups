@@ -1,6 +1,6 @@
 # Verification
 
-No result depends on a computer calculation. The mathematical evidence consists of the proofs in the paper and the cited results and constructions on which they rely. Two AI examiners working separately from the drafting context reviewed an earlier draft of the whole paper and its two hardest sections, respectively. The [review record](audit/README.md) distinguishes those readings from checks by the system that drafted the proofs and identifies the repairs. No independent human expert has examined the proofs.
+No result depends on a computer calculation. The mathematical evidence consists of the proofs in the paper and the cited results and constructions on which they rely. Parts of the proofs are also checked in Lean, as described below. Two AI examiners working separately from the drafting context reviewed an earlier draft of the whole paper and its two hardest sections, respectively. The [review record](audit/README.md) distinguishes those readings from checks by the system that drafted the proofs and identifies the repairs. No independent human expert has examined the proofs.
 
 ## Files
 
@@ -10,6 +10,12 @@ No result depends on a computer calculation. The mathematical evidence consists 
 
 `make paper` replaces `paper/main.pdf` with a rebuilt copy. It needs `pdflatex` and the packages `amsmath`, `amssymb`, `amsthm`, `booktabs`, `microtype`, `fancyhdr`, `geometry`, `xcolor` and `hyperref`, and it loads `glyphtounicode.tex` if present. It runs three passes and fails if the last log reports an undefined reference, an overfull box or a request to run LaTeX again. The recorded compiler is pdfTeX 3.141592653-2.6-1.40.22 (TeX Live 2021/MacPorts).
 
-SHA-256 of `paper/main.pdf`: `b01a2e46b8c2d49117de54d2b8088bb84bd38b2be6392d12899cb73919673009`
+SHA-256 of `paper/main.pdf`: `26eb8df54001c62eb179e50c69a7c62b124e37fbc524bc2d702651ab4eb00fd0`
 
-This living PDF differs from the tagged one only in its title block, which now shows the version, the DOI and the date of first release, in its running header ("Version 1.0.0" for "Release candidate 1.0.0"), and in its section "Release history". The tagged PDF has SHA-256 `79fbb0db3b8d711fde05faba6af6bf772cd9ae03105a8357b4ce9afce34ccdd1`, and `make paper` on the Zenodo archive reproduces it.
+This is version 1.1.0. For version 1.0.0, the tagged PDF has SHA-256 `79fbb0db3b8d711fde05faba6af6bf772cd9ae03105a8357b4ce9afce34ccdd1`, and `make paper` on the Zenodo archive reproduces it.
+
+## Formal proofs in Lean
+
+The Lean 4 files are in [`lean/`](lean/), with Lean and Mathlib v4.36.0. The [README](README.md#formal-verification) says which results they cover and what they assume. GitHub Actions builds them on every push to `main`, `lean` or a `lean-*` branch that touches `lean/` or the workflow ([workflow](.github/workflows/lean.yml)). The run fails if Lean gives any warning while building the target `GBRD`, if `lean/GBRD.lean` or a file in `lean/GBRD/` contains `sorry`, `admit`, `native_decide` or a line beginning with `axiom `, or if a declaration listed in `lean/GBRDAudit.lean` uses an axiom other than `propext`, `Classical.choice` and `Quot.sound`. Warnings of the GitHub runner itself do not count.
+
+[`evidence/lean-axioms.txt`](evidence/lean-axioms.txt) is the axiom report of CI run [52619860720](https://github.com/jeff-kline/generalized-bhaskar-rao-designs-large-groups/actions/runs/52619860720) on commit f0b4568, the tip of the branch `lean` that this version merges. `lean/` and the workflow are unchanged since that commit. `make lean` repeats the build and compares the report. It was not run on the author's laptop.
