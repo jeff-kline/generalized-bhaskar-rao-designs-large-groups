@@ -3,6 +3,7 @@ module
 
 public import GBRD.Definitions
 public import GBRD.Compatibility
+public import GBRD.Lattice
 public import GBRD.Transport
 public import GBRD.Core
 public import GBRD.Necessity

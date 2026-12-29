@@ -20,6 +20,8 @@ import GBRD
 #print axioms GBRD.Core.Vanishing.total
 #print axioms GBRD.exists_isIntDesign
 #print axioms GBRD.integral_theorem
+#print axioms GBRD.lattice_theorem
+#print axioms GBRD.compatible_of_passesTests
 #print axioms GBRD.eventually_isDesign_iff
 #print axioms GBRD.theorem_three_low
 #print axioms GBRD.theorem_three_high

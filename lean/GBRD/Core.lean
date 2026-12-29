@@ -293,6 +293,15 @@ theorem Vanishing.dev_const (h : Vanishing k E) (hk : 3 ≤ k) (hv : k + 1 ≤ F
     rw [h.dev_right hk hv hij hab.symm x, sw hab]
   · rw [h.dev_right hk hv hij hib x, sw hib, h.dev_right hk hv (Ne.symm hib) hab.symm x, sw hab]
 
+theorem Vanishing.dev_kill (h : Vanishing k E) (hk : 3 ≤ k) (hv : k + 1 ≤ Fintype.card V)
+    {p q : V} (hpq : p ≠ q) (x : G) : (k - 1) • dev E p q x = 0 := by
+  obtain ⟨R, hR, hA⟩ := exists_avoid ({p, q} : Finset V) (k - 2)
+    (by have := card_le_two (a := p) (b := q); omega)
+  have a1 := h.dev_sum hk hR (hA p (by simp)) (hA q (by simp)) hpq x
+  rw [sum_congr rfl fun l hl => h.dev_const hk hv
+    (fun e : p = l => hA p (by simp) (e ▸ hl)) hpq x, sum_const, hR, ← succ_nsmul'] at a1
+  rwa [show k - 2 + 1 = k - 1 by omega] at a1
+
 /-- Four-term relation for the identity quotients. -/
 theorem Vanishing.four (h : Vanishing k E) (hk : 3 ≤ k) (hv : k + 2 ≤ Fintype.card V)
     {i j a b : V} (hia : i ≠ a) (hib : i ≠ b) (hja : j ≠ a) (hjb : j ≠ b) : E i a 1 - E j a 1 = E i b 1 - E j b 1 := by
@@ -458,13 +467,7 @@ theorem Vanishing.total [Fintype G] (h : Vanishing k E) (hk : 3 ≤ k)
   have h2φ : ∀ x, 2 • φ x = 0 := fun x => by
     rw [two_nsmul]
     exact add_eq_zero_iff_eq_neg.mpr (h.dev_two hk hv hpq x)
-  have hkφ : ∀ x, (k - 1) • φ x = 0 := fun x => by
-    obtain ⟨R, hR, hA⟩ := exists_avoid ({p, q} : Finset V) (k - 2)
-      (by have := card_le_two (a := p) (b := q); omega)
-    have a1 := h.dev_sum hk hR (hA p (by simp)) (hA q (by simp)) hpq x
-    rw [sum_congr rfl fun l hl => h.dev_const hk hv
-      (fun e : p = l => hA p (by simp) (e ▸ hl)) hpq x, sum_const, hR, ← succ_nsmul'] at a1
-    rwa [show k - 2 + 1 = k - 1 by omega] at a1
+  have hkφ : ∀ x, (k - 1) • φ x = 0 := h.dev_kill hk hv hpq
   have split : pairSum univ (fun i j : V => ∑ x, E i j x)
       = Fintype.card G • pairSum univ (fun i j : V => E i j 1)
         + (Fintype.card V).choose 2 • ∑ x, φ x := by
