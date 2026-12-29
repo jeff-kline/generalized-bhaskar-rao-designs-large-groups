@@ -75,6 +75,8 @@ The paper is [`paper/main.pdf`](paper/main.pdf), built from [`paper/main.tex`](p
 
 Jeffery Kline, *The generalized Hall–Paige conjecture and Bhaskar Rao designs over large finite groups*, version 1.1.0, 2026, [doi:10.5281/zenodo.25770756](https://doi.org/10.5281/zenodo.25770756). All versions: [doi:10.5281/zenodo.25769143](https://doi.org/10.5281/zenodo.25769143). See the [citation metadata](CITATION.cff) and [correction policy](CORRECTIONS.md).
 
+The paper is also deposited on Hexagon as [hexagon:2612.11610](https://hexagonmath.org/abs/2612.11610) under CC BY 4.0. Hexagon does not assign DOIs, so please cite the version DOI.
+
 ## License
 
-GPL-3.0-only; see [LICENSE](LICENSE).
+GPL-3.0-only; see [LICENSE](LICENSE). The paper itself (the `.tex` files and `main.pdf` in `paper/`) is also available under CC BY 4.0.

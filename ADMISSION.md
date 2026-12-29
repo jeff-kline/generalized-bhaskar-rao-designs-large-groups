@@ -20,6 +20,7 @@
 - The Zenodo file `jeff-kline/generalized-bhaskar-rao-designs-large-groups-v1.1.0.zip` (629973 bytes, MD5 a8e31464b99c8aba2906a911be18eb57, SHA-256 14a101023de9d235b59458b9760bdbc0c4208ed67b9430f110efd7d7e6d564b9) is byte-identical to the GitHub `zipball/v1.1.0`.
 - `make verify` and `make paper` pass on the extracted Zenodo archive, and the PDF is byte-identical to the tagged one (SHA-256 7debd7ce29714122f6083b6fd8f164ebec7590cd4b4ad1a7997a9a2f9b7044a4).
 - Site entry: updated for version 1.1.0 on [jeff-kline.github.io](https://jeff-kline.github.io/#project-generalized-bhaskar-rao-designs-large-groups) on 29 December 2026, commit e08439a, with the author's approval.
+- Hexagon deposit: [hexagon:2612.11610v1](https://hexagonmath.org/abs/2612.11610), submitted by the author on 29 December 2026 at 22:15 UTC and published at 22:28 UTC, CC BY 4.0, subject math.CO with cross-list math.GR, MSC 05B05, 05B15, 20D60. Hexagon compiled it from the seven `.tex` files in `paper/` at commit e6a2655, unchanged. Hexagon's source download is byte-identical to the upload, and its text is identical to the living PDF apart from Hexagon's identifier stamp. Version 1.0.0 was not deposited.
 
 ## Version 1.0.0: The generalized Hall–Paige conjecture and Bhaskar Rao designs over large finite groups
 
