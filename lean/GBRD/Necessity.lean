@@ -278,7 +278,6 @@ theorem admissible_of_isIntDesign (hk : 3 ≤ k) (hv : k < v) (c : SBlock k v G 
       rw [Int.cast_sum, Finset.sum_congr rfl h3, Finset.sum_comm]
       exact Finset.sum_eq_zero h6
     have h7 := congrArg (fun z : ℤ => (z : ZMod 2)) hw
-    simp only at h7
     rw [hL, Int.cast_sum] at h7
     have h8 : ∑ b : SBlock k v G, ((c b * ∑ p ∈ pairs v,
           (if p.1 ∈ b.supp ∧ p.2 ∈ b.supp then
