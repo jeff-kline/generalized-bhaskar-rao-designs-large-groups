@@ -46,7 +46,30 @@ noncomputable instance [Fintype G] : Fintype (SBlock k v G) :=
 theorem normalize (S : Finset (Fin v)) (hS : S.card = k) (g : Fin v → G) :
     ∃! b : SBlock k v G, b.supp = S ∧
       ∀ i ∈ S, ∀ j ∈ S, b.pot i * (b.pot j)⁻¹ = g i * (g j)⁻¹ := by
-  sorry
+  let p : Fin v → G := fun i => if h : i ∈ S then g i * (g (S.min' ⟨i, h⟩))⁻¹ else 1
+  have hp : ∀ i (h : i ∈ S), p i = g i * (g (S.min' ⟨i, h⟩))⁻¹ := fun i h => dif_pos h
+  have hoff : ∀ i, i ∉ S → p i = 1 := fun i h => dif_neg h
+  have hmin : ∀ i ∈ S, (∀ j ∈ S, i ≤ j) → p i = 1 := by
+    intro i hi h
+    have hm : S.min' ⟨i, hi⟩ = i := le_antisymm (S.min'_le i hi) (S.le_min' _ _ h)
+    rw [hp i hi, hm, mul_inv_cancel]
+  have hq : ∀ i ∈ S, ∀ j ∈ S, p i * (p j)⁻¹ = g i * (g j)⁻¹ := by
+    intro i hi j hj
+    rw [hp i hi, hp j hj]
+    group
+  refine ⟨⟨S, hS, p, hoff, hmin⟩, ⟨rfl, hq⟩, ?_⟩
+  rintro b ⟨hs, hb⟩
+  apply SBlock.toPair_injective
+  refine Prod.ext hs (funext fun i => ?_)
+  change b.pot i = p i
+  by_cases hi : i ∈ S
+  · have hm : S.min' ⟨i, hi⟩ ∈ S := S.min'_mem _
+    have h1 : b.pot (S.min' ⟨i, hi⟩) = 1 :=
+      b.pot_min _ (by rw [hs]; exact hm) (fun j hj => S.min'_le j (by rwa [hs] at hj))
+    have h2 := hb i hi _ hm
+    rw [h1, inv_one, mul_one] at h2
+    rw [h2, hp i hi]
+  · rw [hoff i hi, b.pot_off i (by rwa [hs])]
 
 /-- The block `b` uses the tag `(ij, x)` (Section 2). Only read for `i < j`. -/
 def SBlock.Uses (b : SBlock k v G) (i j : Fin v) (x : G) : Prop :=
