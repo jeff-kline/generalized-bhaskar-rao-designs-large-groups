@@ -2,13 +2,13 @@
 
 Jeffery Kline
 
-**Status: draft of version 1.0.0, December 29, 2026, under review.** This repository is private. There is no release and no DOI. An end-to-end reading of the paper, a check of the results it imports and a search of earlier work are in progress. No independent human expert has examined the proofs. The [review record](audit/README.md) lists what has been checked. [Read the paper (PDF)](paper/main.pdf).
+**Status: draft of version 1.0.0, December 29, 2026, under review.** This repository is private. There is no release and no DOI. Process-separated AI reviews have checked the proofs, including one reading of the whole paper. A check of the imported theorems and a search of earlier work are in progress. No independent human expert has examined the proofs. The [review record](audit/README.md) lists what has been checked. [Read the paper (PDF)](paper/main.pdf).
 
 Choose blocks of $k$ points from a set of $v$ points, and give each point of a block an element of a finite group $G$. Two points that share a block then have a quotient there, and we ask that every pair of points see every element of $G$ exactly $t$ times. This is a generalized Bhaskar Rao design. With three points, blocks of size three and $t=1$, existence is the Hall–Paige problem, posed in 1955 and since solved. For blocks of size three on four or more points, [Abel, Combe, Price and Palmer](https://doi.org/10.1016/j.disc.2008.12.003) conjectured that the necessary divisibility and parity conditions are also sufficient. This is the generalized Hall–Paige conjecture.
 
 We prove this conjecture for every sufficiently large group. Three is not special. For every fixed block size $k\ge3$ and all $v>k$, two divisibility conditions and one parity condition decide existence, with only finitely many possible exceptions $(|G|,v,t)$ for each $k$. Our argument gives no explicit cutoff. The extra point matters. On exactly $k$ points, no cyclic group of even order has a design with $t=1$. On more than $k$ points, every large cyclic group of order divisible by four has one as soon as the divisibility conditions hold.
 
-If no block may be repeated, up to common right translation of its labels, the same conditions suffice for all $t$ up to the obvious limit, again with finitely many possible exceptions for each $k$. For large groups we find the logarithm of the number of such designs, with an error of $o(1)$ per block used or, past the halfway point, per block left out, uniformly in the number of points. For $t=1$ and large groups, a partial design with at most $\varepsilon_k|G|$ blocks through each pair of points and no repeated quotient extends to a full design whenever the conditions hold.
+If no block may be repeated, up to common right translation of its labels, the same conditions suffice for all $t$ up to the obvious limit, again with finitely many possible exceptions. For large groups we find the logarithm of the number of such designs, with an error of $o(1)$ per block used or, past the halfway point, per block left out, uniformly in the number of points. For $t=1$ and large groups, a partial design with at most $\varepsilon_k|G|$ blocks through each pair of points and no repeated quotient extends to a full design whenever the conditions hold.
 
 ## What is new
 
@@ -18,11 +18,11 @@ This section is provisional until the search of earlier work is complete. Below,
 - **Counting (Theorem 2).** As $n$ grows, the logarithm of the number of designs without repeated blocks is determined, uniformly in the group, the number of points and the index.
 - **Completion (Theorem 3).** For large $n$, a sufficiently small set of prescribed blocks extends to a design that also avoids a prescribed set of forbidden blocks.
 
-Not new: for a fixed group and many points, existence is an application of known decomposition theorems (Section 7). The local tools come from the author's [paper on difference matrices](https://doi.org/10.5281/zenodo.25737881), which treats the case $v=k$.
+Not new: for a fixed group and many points, existence with repeated blocks allowed is an application of known decomposition theorems (Section 7). The local tools come from the author's [paper on difference matrices](https://doi.org/10.5281/zenodo.25737881), which treats the case $v=k$.
 
 ## Earlier work
 
-To be completed from the search record. The paper builds on [Nelson](https://doi.org/10.1016/j.disc.2018.11.003) for the generalized Hall–Paige conjecture, on the theorem of Lamken, Wilson and Hartmann in the form of [Chee and coauthors](https://arxiv.org/abs/1401.3925), on [Keevash](https://arxiv.org/abs/1802.05900) for large sets of designs, and on [Kline](https://doi.org/10.5281/zenodo.25737881) for difference matrices.
+To be completed from the search record. The paper relies on [Nelson](https://doi.org/10.1016/j.disc.2018.11.003) for the statement and status of the generalized Hall–Paige conjecture, due to [Abel, Combe, Price and Palmer](https://doi.org/10.1016/j.disc.2008.12.003), on the theorem of Lamken, Wilson and Hartmann in the form of [Chee and coauthors](https://arxiv.org/abs/1401.3925), on [Keevash](https://arxiv.org/abs/1802.05900) for large sets of designs, and on [Kline](https://doi.org/10.5281/zenodo.25737881) for difference matrices.
 
 ## What the theorems do not say
 
