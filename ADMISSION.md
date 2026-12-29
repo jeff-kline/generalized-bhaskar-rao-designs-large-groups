@@ -19,7 +19,7 @@
 - Zenodo record 25770756: version DOI [10.5281/zenodo.25770756](https://doi.org/10.5281/zenodo.25770756), registered 21:55 UTC, all versions [10.5281/zenodo.25769143](https://doi.org/10.5281/zenodo.25769143). Title, creator, version v1.1.0, date, license GPL-3.0 and concept record match, and the version DOI resolves.
 - The Zenodo file `jeff-kline/generalized-bhaskar-rao-designs-large-groups-v1.1.0.zip` (629973 bytes, MD5 a8e31464b99c8aba2906a911be18eb57, SHA-256 14a101023de9d235b59458b9760bdbc0c4208ed67b9430f110efd7d7e6d564b9) is byte-identical to the GitHub `zipball/v1.1.0`.
 - `make verify` and `make paper` pass on the extracted Zenodo archive, and the PDF is byte-identical to the tagged one (SHA-256 7debd7ce29714122f6083b6fd8f164ebec7590cd4b4ad1a7997a9a2f9b7044a4).
-- Site entry: not yet updated for version 1.1.0.
+- Site entry: updated for version 1.1.0 on [jeff-kline.github.io](https://jeff-kline.github.io/#project-generalized-bhaskar-rao-designs-large-groups) on 29 December 2026, commit e08439a, with the author's approval.
 
 ## Version 1.0.0: The generalized Hall–Paige conjecture and Bhaskar Rao designs over large finite groups
 
