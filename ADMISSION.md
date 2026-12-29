@@ -1,0 +1,15 @@
+# Release record
+
+**Current verdict: NOT YET ADMITTED.** Draft of version 1.0.0, not yet a release candidate. Prepared 29 December 2026 by Jeffery Kline. Admission under the [public research standard](https://jeff-kline.github.io/posts/research-program/index.html) is a release decision. It does not certify correctness and is not peer review.
+
+## The generalized Hall–Paige conjecture and Bhaskar Rao designs over large finite groups
+
+| Gate | Status | Evidence and limits |
+|---|---|---|
+| P1 · Prior work and credit | PENDING | No search of earlier work has been completed for this paper. No statement of priority is made until it is. |
+| A1 · Claims and evidence | PENDING | [Review record](audit/README.md). Sections of the working notes were checked separately. The assembled paper has not yet been read from start to finish by a fresh reader, and the imported theorems have not yet been checked against their sources. |
+| R1 · Reproduction and archive | PARTIAL | [Build and evidence](VERIFICATION.md), [citation](CITATION.cff), [correction policy](CORRECTIONS.md) and [license](LICENSE). [Manifest](MANIFEST.sha256). There is no tag, archive or DOI. |
+
+**Prose.** The author has not yet approved the title, the abstract or any other wording.
+
+The primary object is a proof. The release has no numerical experiment or computer certificate. The repository is private to the author.

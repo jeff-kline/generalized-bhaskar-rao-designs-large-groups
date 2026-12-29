@@ -1,0 +1,76 @@
+\section{Counting designs}\label{sec:count}
+We prove Theorem~\ref{count}. Write $L=\log(nv)$ and assume $1\le t\le P/2$ by complementation. Recall $m=nt$ and $a=Fm/h$. The desired error is $o(a)$.
+
+\subsection{Large indices}
+For $t>L^{10}$ the answer in Theorem~\ref{count} equals $NH_2(t/P)+o(a)$ by Stirling, since the error in this reduction is $O(Fn\log(t+1))$. All a-subsets give the upper bound.
+
+Let $\eta$ be the constant of Theorem~\ref{global} for $\beta=1/4$. First take $t\le\eta P/8$. Sample a uniform set of $s=\lfloor(1-L^{-3})a\rfloor$ blocks and put $r=t(1-s/a)$. With probability tending to one, every residual count differs from $r$ by at most $\eta r/2$. The hypergeometric tail bound has exponent $\Omega_\eta(t/L^6)$ versus $\log(Fn)=O(L)$. The residual tests hold by subtraction. Ban the sample. Its degree plus residual demand at each tag is $t$, and its size through any pair is at most $nt$ on the good event. Thus Theorem~\ref{global} extends almost every sample. A solution has at most $\binom as$ preimages. Hence
+\[
+ \log Z_t\ge \log\binom Ns-\log\binom as+o(1)
+ =\log\binom Na-\log\binom{N-s}{a-s}+o(1)
+ =NH_2(t/P)+o(a),
+\]
+using $\log P=O_k(L)$.
+
+For $t>\eta P/8$ put $x=t/D$. We claim there are integer quotas $a_S=nx+O_k(1)$ on all supports. If $v=k+1$ these are exact. Otherwise retain residues modulo $b$ of an integer representation and start from equal counts $nx$. Subtract the residues, divide by $b$, apply the first rounding observation of Section~\ref{sec:lattice} with $h$ incidences per column, then multiply back and restore residues. Pair errors are multiples of $b$ of size at most $bh$. Use the sites rounded with a sufficiently large constant pair load as in Lemma~\ref{quota}. Choose one incident site per pair and correct the error there by the isolated pair vector. Each support is in boundedly many such sites and each site can handle only boundedly many pairs. This proves the claim.
+
+At each pair cycle through the $n$ labels $t$ times and cut the sequence into lists of lengths $a_S$. Pass image sums between consecutive lists as in Section~\ref{sec:global}. All entries are $x+O_k(1)$. On each support the conditional-mean inverse gives fractional weights $x/d+O_k(1/d)$, bounded away from zero and one. By the entropy estimate in \cite[Theorem 3]{dm} the logarithm of the number on that support is at least $nd H_2(t/P)-O_k(nd^{1-1/64})$. The product over supports gives the required lower bound uniformly.
+
+\subsection{Sparse counts and an upper bound}
+For $t\le L^{10}$ put $D_*=dt^{h-1}$. The formula becomes
+\begin{equation}\label{sparseformula}
+ a\big(\log(DD_*)-(h-1)\big)-Fn\log(t!)+o(a)
+\end{equation}
+by expanding $\log\binom Pt=t\log P-\log(t!)+O(t^2/P)$ and $H_2(t/P)$, since $t/P=o(1)$ uniformly. Every solution lifts to exactly $(t!)^{Fn}$ perfect matchings on clones. Each lifted block has mass $1/(DD_*)$, so mass degrees are one and codegrees are at most $1/m$.
+
+For completeness, expose a uniform lifted solution by decreasing independent uniform vertex priorities as in the entropy argument of \DM. At a vertex still uncovered, record its matched lift. These choices determine the solution. Its entropy is at most $a\log(DD_*)$ plus the expected sum of the log available incident masses over the exposed choices. Indeed each choice has at most $DD_*$ times the available mass in possibilities. Given the matching and a vertex priority $u$, the probability of being first in its matched lift is $u^{h-1}$. Conditional on this, a candidate meeting $h-1$ other distinct matched lifts survives with probability $u^{h(h-1)}$. Exceptional candidates contain two vertices of a single matched lift, and their mass summed over exposing vertices is at most $ha\binom h2/m$. Jensen's inequality over histories and vertices bounds the additional entropy by
+\[
+ ha\int_0^1u^{h-1}\log\big(u^{h(h-1)}+O_k(1/m)\big)\,\dd u
+ =-(h-1)a+o(a)
+\]
+by dominated convergence. Subtracting the clone factor proves the upper bound.
+
+\head{The prefix calculation}
+In both lower bounds there is a random greedy prefix on $hM$ active vertices, ending at $i_*$, with $M,i_*=a(1+o(1/L))$ and $i_*<M$. With probability tending to one it extends to a simple lifted solution, and at every step $i$ its conditional probability of the actual next lift is
+\[
+ \frac{1+o(1)}{M D D_* (1-i/M)^h}
+\]
+uniformly. It follows that a good ordered prefix has log probability
+\[
+ -i_*\log(DD_*)-\sum_{i<i_*}\log(M(1-i/M)^h)+o(a)
+ =-a\log(DD_*)-a\log a+ha+o(a).
+\]
+Indeed $\log(aDD_*)=O_k(L)$, and integral comparison gives $\sum_{i<i_*}\log(1-i/M)=-a+o(a)$ also for nonintegral $M$. Assign one lifted completion to each good prefix. There are at most $a!$ such prefixes per lifted solution. Stirling and division by $(t!)^{Fn}$ give \eqref{sparseformula} as a lower bound.
+
+\subsection{The prefix when the group is at least as large as the point set}
+Take $v\le n$. Here $t=O((\log n)^{10})$. Use a bounded pair-degree family $\B$ of generators and sites as in Section~\ref{sec:lattice}, taking constant site load sufficiently large. In particular for $v\ge k+2$ it represents any compatible integer pair totals uniformly within $o(R)$ of $R$ by nonnegative quotas $O_k(R)$ for $R$ tending to infinity. This follows from the proof of Lemma~\ref{quota} with scale $R$ in place of $nr$ and constant $m_0$. For $v=k+1$ use all supports and the fixed inverse.
+
+Apply Lemma~\ref{res} on $\B$ only. Let $q_e$ count its supports at $e$ and $B_e=\sum_{S\in\B:S\supset e} b_S=O_k(n/(\log n)^5)$. Put $u_0=T/(3m)$ and $R=\lceil n^{0.9}\rceil$. For $v\ge k+2$ put
+\[
+ z_e=\left\lfloor\frac{u_0(m-B_e-q_eT)-R}{1-u_0}\right\rfloor.
+\]
+Divide $z_e=(1+o(1))T/3$ evenly up to rounding over the $q_e$ incidences as $z_{eS}$, and park $T-z_{eS}$ there. The active sizes satisfy
+\begin{equation}\label{active}
+ M_e=m-B_e-q_eT+z_e=m(1-O_k((\log n)^{-5})),\qquad
+ u_0M_e=z_e+R+O_k(1).
+\end{equation}
+Seek real $p_S=(1+O_k((\log n)^{-5}))m/D$ on all supports with incident sums $M_e$. Start from $m/D$. Spread the discrepancy on $e$ equally over all $K$-sets containing $e$ and correct there by the isolated pair vector divided by $b$. At a fixed support the correction is at most a constant times
+\[
+ m(\log n)^{-5}\binom{v-k}2\big/\binom{v-2}k=O_k(m/(D(\log n)^5)).
+\]
+
+For $v=k+1$ instead let
+\[
+ z_{eS}=z_S=\left\lfloor\frac{u_0(m/D-b_S-T)-R/D}{1-u_0}\right\rfloor,\quad
+ p_S=m/D-b_S-T+z_S
+\]
+on every incidence. Here $z_S\sim T/(3D)$. Park $T-z_S$ and sum $p_S,z_S$ through $e$ to obtain $M_e,z_e$. Then \eqref{active} still holds. This avoids any use of an isolated-pair correction at this boundary.
+
+\head{The weighted process}
+Initially exclude projections on the reserve supports meeting at least two reserved bases there. The omitted fraction through any active clone on any incident support is $O_k((\log n)^{-5})$ by conditional uniformity. Use the conditional-mean adjustment in Lemma~\ref{sparse} with these $p_S,M_e$, without partitioning. The weight per allowed lift on $S$ is $(1+O_k((\log n)^{-5}))m/(DD_*)$. The degree on $S$ at an active vertex of $e$ is $mp_S/M_e$, so the combined degree is $m$ and the total weight on $S$ is $mp_S$. Codegrees are bounded since each incident support contributes $O_k(1/D)$.
+
+Apply Section~\ref{greedy} with $W=m$, $M=\sum_S p_S$, $i_*=\lfloor(1-u_0)M\rfloor$. Track degrees, active counts at every pair, and the weight of each $S\in\B$ scaled by $D/m$. The latter has bounded scaled degrees and initial scaled weight $Dp_S$. Extra projection deletion costs a surviving clone $O_k(m/(Dd))$ at most $t$ times. At a scaled support weight it costs $O_k(t/d)$ per selection on that support, of which there are at most $m$. The cumulative costs are $O_k(t^2)$. Stop at error $n^{0.84}$. The conditional variance estimate gives cumulative centered errors at most $n^{0.68}$ with high probability, by a union bound over polynomially many variables and times. Here $\sum 1/B=O_k(\log\log n)$ and $u_0^{-1}$ is polylogarithmic. Iteration first for degrees, then for the other variables gives error $n^{0.68+o(1)}$. There is no early stop. The total weight formula gives the required prefix probabilities.
+
+\head{Finishing}
+Each pair has $z_e+R+O(n^{0.68+o(1)})$ survivors. Their surplus over $z_e$ is integrally representable on $\B$. Indeed subtract from the original totals the prefix and $b_S+T$ copies of every reserve support. For $v\ge k+2$ use Lemma~\ref{gen} and for $v=k+1$ the family is complete. Thus choose positive quotas $O_k(R)$ for the surplus as above. Each tracked scaled support weight is still $n^{1-o(1)}$. Any further choice costs it at most $O_k(1)$, and only choices sharing a pair can affect it. There are only $O_k(R)$ such choices by bounded incidence. Fill the quotas greedily. Split the remaining $z_e$ clones as $z_{eS}$, making $T$ with the parked clones at every incidence. The aggregate image sums belong to the gradient span on $\B$ by subtraction and the generator property. Use the parked swaps and the reserves as in Lemma~\ref{sparse}. This proves the prefix assertion in this range.
+

@@ -1,0 +1,114 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=16pt]{geometry}
+\IfFileExists{glyphtounicode.tex}{\input{glyphtounicode}\pdfgentounicode=1}{}
+\usepackage{amsmath,amsthm,amssymb,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{pine}{RGB}{10,89,84}
+\usepackage[colorlinks,allcolors=pine,pdftitle={The generalized Hall--Paige conjecture and Bhaskar Rao designs over large finite groups},pdfauthor={Jeffery Kline}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{pine}Generalized Bhaskar Rao designs}
+\fancyhead[R]{\small Draft of 1.0.0}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\head}[1]{\par\medskip\noindent{\bfseries #1.}\ }
+\newcommand{\eps}{\varepsilon}
+\newcommand{\B}{\mathcal B}
+\newcommand{\C}{\mathcal C}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\grad}{\mathcal D}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\DM}{\cite{dm}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\dd}{\mathrm d}
+\setlength{\emergencystretch}{1.7em}
+\allowdisplaybreaks
+\renewcommand{\labelitemi}{$\bullet$}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries The generalized Hall--Paige conjecture and\\[3pt] Bhaskar Rao designs over large finite groups\par}
+\vspace{10pt}
+{\large Jeffery Kline\par}
+\vspace{4pt}
+{\small December 29, 2026\\[3pt]Draft of version 1.0.0, under review\par}
+\end{center}
+\vspace{6pt}
+\begin{abstract}
+Choose blocks of $k$ points from a set of $v$ points, and give each point of a block an element of a finite group $G$. For any two points, look at the quotients of their elements in the blocks they share. We ask that every pair of points see every element of $G$ exactly $t$ times. Such a system is a generalized Bhaskar Rao design. With $v=k=3$ and $t=1$ its existence is the Hall--Paige problem, posed in 1955 and since solved. For blocks of size three on more points, the generalized Hall--Paige conjecture says that elementary counting and parity conditions are enough.
+
+We prove this conjecture for every sufficiently large group. More generally, fix any block size $k\ge3$. For $v>k$ points, two divisibility conditions and one parity condition decide existence, for all but finitely many triples $(|G|,v,t)$. One extra point makes a real difference. On $k$ points alone, no cyclic group of even order has a design with $t=1$. On more than $k$ points, a large cyclic group of order divisible by four has one whenever the divisibility conditions hold. For a fixed group and many points, existence follows from known decomposition theorems; the new difficulty is a group that grows.
+
+If no block may be repeated, the same conditions suffice for all $t$ up to the obvious limit. For large groups we also find the logarithm of the number of these designs, with an error of $o(1)$ per block used or, past the halfway point, per block left out, uniformly in the number of points. The designs are flexible too: for $t=1$, any partial design with at most $\varepsilon_k|G|$ blocks through each pair of points, and no repeated quotient, extends to a full one whenever the conditions hold.
+
+The results are asymptotic. We give no explicit bound on the size of the group, and we do not settle the finitely many remaining cases.
+\end{abstract}
+
+\section{The problem and results}
+Let $G$ have order $n$. A signed block consists of a $k$-subset $S$ of $[v]$ and potentials $g_i\in G$ for $i\in S$, up to common right translation. Its support is $S$. It uses the tagged label $(ij,g_i g_j^{-1})$ on each pair $ij\subset S$, $i<j$. A generalized Bhaskar Rao design of multiplicity $t$ uses each tagged label $t$ times. Its underlying ordinary design has index $nt$. We call it simple when no normalized signed block repeats. Several blocks may have the same support.
+
+Write
+\[
+ h=\binom k2,\quad b=2h,\quad F=\binom v2,\quad D=\binom{v-2}{k-2},
+ \quad d=n^{k-2},\quad P=Dd,\quad N=\binom vk nd .
+\]
+There are $nd$ signed blocks per support and $d$ through a given label there. Thus there are $N$ altogether and $P$ through a tag. A design has $a=Fnt/h=Nt/P$ blocks. We say $t$ is admissible if
+\begin{align}
+ k-1&\mid nt(v-1),\qquad h\mid ntF, \label{arith}\\
+ k\text{ odd},\quad n\equiv2\pmod 4,\quad t\text{ odd}
+ &\quad\Longrightarrow\quad v\equiv0,1\pmod4. \label{par}
+\end{align}
+Throughout $k\ge3$ is fixed, $v>k$ and $t$ is a nonnegative integer.
+\begin{theorem}[Existence]\label{exist}
+There is a constant $C_k$ such that whenever $\max(n,v,t)\ge C_k$, a design exists exactly for admissible $t$. A simple design exists exactly for admissible $t\le P$ in this range.
+\end{theorem}
+For $k=3$ the tests are exactly those in Nelson's formulation of the generalized Hall--Paige conjecture \cite[Theorem 10 and Definition 12]{nelson}. Theorem~\ref{exist} covers all triples of parameters except possibly a finite set, with no effective cutoff claimed. In particular it covers every $v\ge4$ and every multiplicity for each sufficiently large group. The unrestricted conjecture, which allows repeated blocks, includes the remaining small parameters. Nelson gives exact results for many classes including all groups of odd order and all supersolvable groups. Our argument is asymptotic and makes no structural hypothesis on $G$.
+
+For example, for $k=3,v=5,t=1$ the test is simply $3\mid n$. The ten point pairs cannot be partitioned into triples of pairs coming from triangles. Filling the blocks of an ordinary index-one design independently cannot even start here. For $k=4,v=5,t=1$ the test is again $3\mid n$. It includes large cyclic groups of order divisible by six. Such a group cannot supply a single four-row difference matrix of index one \cite{dm}. The extra point allows the obstruction to be transferred between supports.
+
+\begin{theorem}[Count]\label{count}
+Let $Z_t$ count simple designs on named points and named group elements, with unordered blocks. Uniformly for all $G,v$ and admissible $0<t<P$, as $n\to\infty$,
+\[
+ \boxed{\displaystyle
+ \log Z_t=Fn\log\binom Pt-(h-1)N H_2(t/P)+o\big(Fn\min(t,P-t)\big).}
+\]
+Here $H_2(p)=-p\log p-(1-p)\log(1-p)$, using natural logarithms. The endpoint counts are one.
+\end{theorem}
+For example, at index one the formula is $\log Z_1=(Fn/h)(\log P-h+1+o(1))$. The simple count includes no quotient by automorphisms of the group or permutations of points. The error in Theorem~\ref{count} concerns the logarithm.
+
+For a set of blocks $U$ let $U[e]$ be the subset through pair $e$ and $\deg_U(e,x)$ the number using tag $(e,x)$.
+\begin{theorem}[Completion]\label{comp}
+For some $\eps_k>0$ and all sufficiently large $n$ depending only on $k$, let $t\le P/2$ be admissible. Disjoint sets $U,V$ of compulsory and forbidden blocks can be respected by a simple design whenever
+\[
+ |U[e]|\le\eps_k nt,\qquad \deg_U(e,x)\le t,\qquad
+ \deg_V(e,x)\le\eps_k P
+\]
+for every pair and tag. For $t>P/2$ use these tests with $U,V$ exchanged and $t$ replaced by $P-t$.
+\end{theorem}
+These bounds allow a tag to be used up completely. A whole support may be forbidden if $D$ is large enough. The number of compulsory blocks can grow proportionally to the size of the design.
+
+\head{Method}
+When $v=k$ the problem is a difference matrix, with a different arithmetic test \cite{dm}. We use two parts of that proof locally. A small reserve can accept arbitrary compatible leftover labels, and four-column exchanges round sufficiently dense lists. Our new task is to make these tools work across supports. Section~\ref{sec:lattice} gives a bounded family carrying all arithmetic corrections. Sections~\ref{sec:local}--\ref{sec:global} establish the large-group results including completion. Section~\ref{sec:finite} handles bounded groups using coloured decompositions and large sets. Sections~\ref{sec:count}--\ref{sec:core} prove the uniform count. At very large $v$ we reserve all the labels on a small graph of pairs to keep the counting loss below the desired error.
+
+\input{lattice}
+\input{local}
+\input{global}
+\input{finite}
+\input{count}
+\input{core}
+\begin{thebibliography}{9}
+\bibitem{chee} Y. M. Chee, F. Gao, H. M. Kiah, A. C. H. Ling, H. Zhang and X. Zhang,
+\emph{Decompositions of edge-colored digraphs: a new technique in the construction of constant-weight codes and related families},
+\href{https://arxiv.org/abs/1401.3925}{arXiv:1401.3925}, Theorem 3.
+\bibitem{keevash} P. Keevash, \emph{The existence of designs II},
+\href{https://arxiv.org/abs/1802.05900}{arXiv:1802.05900}, Definitions 2.9--2.10 and Theorem 7.10.
+\bibitem{dm} J. Kline, \emph{Difference matrices of every index over large finite groups},
+version 1.1.0, \href{https://doi.org/10.5281/zenodo.25737881}{Zenodo, 2026}.
+\bibitem{nelson} A. M. Nelson, \emph{Induction theorems for generalized Bhaskar Rao designs},
+\href{https://doi.org/10.1016/j.disc.2018.11.003}{Discrete Mathematics, 2019}.
+Numbering follows the \href{https://secure.maths.usyd.edu.au/u/pubs/publist/preprints/2018/nelson-10.pdf}{2018 preprint}.
+\end{thebibliography}
+\end{document}
+

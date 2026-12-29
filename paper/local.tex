@@ -1,0 +1,104 @@
+\section{Local realizations and greedy matching}\label{sec:local}
+A column on one support chooses one label in each of its $h$ parts, the pairs of the support. In a uniform column any two labels are independent uniform, since two edges form a forest. With $t$ distinct clones per label a column has $t^h$ lifts, choosing one clone per label. Uniformity still holds on these parts of size $m=nt$. A projection is the underlying signed block.
+
+\head{Conditional means}
+Let $Q$ take, at each retained vertex, the mean over all full columns through it, with the original denominator. Let I mask out unavailable columns, retaining only columns on retained vertices. Suppose at most a fraction $\theta$ is lost at each retained vertex. For vectors $z$ supported there with equal part totals let
+\[
+ Rz(C)=\sum_{i\in C}z_i-(h-1)\bar z ,
+\]
+where $\bar z$ is the common full-part mean after extension by zero. Pairwise independence gives $QRz=z$. Since QIR maps the equal-total space to itself, $\|1-QIR\|_\infty\le2h\theta$ there. For $2h\theta<1$ the map $IR(QIR)^{-1}$ corrects conditional means with norm at most $2h/(1-2h\theta)$. This argument from \DM\ allows unequal retained sizes because the denominators use full parts.
+
+\subsection{A local lemma with depleted labels}
+\begin{lemma}\label{lists}
+On a single support suppose the nonnegative integer lists $y$ have common total $n\mu$ and their vector of image sums is a gradient. For constants $M_k$ large enough and $\xi_k>0$ small enough the following suffice for a simple realization when $n$ is large.
+\[
+ \mu\ge M_k,\quad \max y_e(x)\le\min(2\mu,3d/4),\quad
+ \sum_x |y_e(x)-\mu|\le\xi_k n\mu\quad\text{in every part}.
+\]
+One may ban $\xi_k d$ columns through each label.
+\end{lemma}
+\begin{proof}
+Write $\eps,\delta$ for the list constants of \cite[Theorem 2]{dm}. If $\mu\le\alpha d$ with $\alpha=\eps/8$, use that theorem with reference $\lfloor\mu\rfloor$. The deviation is at most $(\xi_k\mu+1)n\le\delta n\lfloor\mu\rfloor$.
+
+Otherwise choose $\tau$ small compared with $\alpha/h$ and $\xi_k$ small compared with $\tau^2/h^2$. Mark the at most $(\xi_k/\tau)n$ labels per part differing from $\mu$ by more than $\tau d$. Fill each marked label completely, avoiding other marked labels, repeats, bans and ordinary labels at current load at least $\tau d$. There are at most $h(\xi_k/\tau)nd$ choices in all, so the last rule excludes at most $h(\xi_k/\tau^2)n$ labels per part. Conditional uniformity shows that all rules except repeats cost less than $d/8$ choices. Repeats cost at most $3d/4$. Ordinary loads remain below their demands.
+
+The residual is zero on the marked labels, now called dead, and within $2\tau d+1$ of $\mu$ elsewhere. Keep only unbanned columns on live labels. The lost fraction at a live label is at most $\zeta=\xi_k+h\xi_k/\tau$. All previously selected columns are excluded. Correct constant $\mu/d$ on retained columns by the conditional-mean inverse above. The error to correct is at most $2\tau+1/d+\zeta$ and has equal totals. We obtain probabilities between $\alpha/2$ and $1-\alpha/2$ realizing the residual in expectation.
+
+We give the changes needed to the four-column rounding proof of \cite[Theorem 3]{dm}, since at dead labels its original discard hypothesis does not hold. Sample independently with these probabilities. The target differs from the sample by at most $3\sqrt{d\log d}$ at every label with high probability by Hoeffding's inequality. In the rounding lemma of that proof require the rectangle event only when all four designated entries $x,xt,z,zt$ are live, $t$ denoting the right multiplier. Each corner is uniform through its live entry. The other two proposal types, single changes and gradient changes by left multiplication of row potentials, have uniform column marginals. Taking the dead fraction and $\zeta$ each below $1/16$, the probability lost to discards is at most $1/4$ for each proposal type. The same bounded-differences estimate gives simultaneous availability at least $d^{-1/8}/2$ in the proposal distributions.
+
+The total and gradient corrections stay live. Pair the remaining negative and positive copies in each part to form arrows with live endpoints. The ordered product of the right multipliers lies in $G'$. Use the cancelling two-cycles and the triangulated closed walk of the cited proof to make two lists with the same multipliers, of net discrepancy and zero respectively. Intermediate walk vertices need only be used after splitting into short cycles. Every added cycle in the first list and every cycle in the second can be translated independently on the left without changing its right multipliers. Avoid dead labels as well as positions with at least $d^{3/4}$ earlier assignments. This costs at most $3/16+o(1)$ for each cycle of length at most three. Pairing equal multipliers now requires only the live rectangles covered above. The bounds in the cited proof for additional rejections from overloaded positions and previously changed columns, $O_k(d^{-0.15})$ and $O_k(d^{-0.25})$, are both $o(d^{-1/8})$. Thus its correction goes through. Restore the marked columns.
+\end{proof}
+
+\subsection{Reserves}
+We record precisely which intermediate result from \DM\ is used. Put
+\[
+ q=(\log n)^{-6},\quad J'=3+6h(2k-1),\quad H'=hJ',\quad
+ T=\lfloor n q^{H'+8}\rfloor .
+\]
+\begin{lemma}[Reserve from the difference-matrix construction]\label{res}
+On one support let a sufficiently small fraction of base labels in each part be unavailable for reservation, and ban a sufficiently small fraction of columns through each tag. One can reserve one clone of each of some available labels, of equal size $b_S=O_k(n/(\log n)^5)$ per part and with gradient image sums. Given afterwards any $T$ further clones per part with gradient image sums, there is a matching of these and the reserve avoiding the bans. Each matched column uses at least $h-1$ reserved positions. Further clones are distinct from reserved clones but may repeat their base labels.
+\end{lemma}
+\begin{proof}
+Use the sections \emph{Merging the last tuples} and \emph{The auxiliary set} in \DM, together with its argument \emph{One reserved clone per auxiliary label}. The large available lists are used only for new positions, so need no compatibility. The supply for each prescribed input is simultaneous over repeated base labels and labels outside these lists. Partition the further lists arbitrarily into $T$ tuples. The total defect is zero. The $T-3$ binary merges and the last triple introduce $(T-3)(J'-1)+(J'-3)$ holes in each part. Impose the exclusions there at each merge, including all starting labels at new positions. The holes are paired in the retained pool and each class supplies at most $\lceil q^3|G'|\rceil$. The pool accepts every such family of the prescribed size. Its size bound is $O_k(nq\log n)$ including switches. A dummy feasible hole family, as constructed there, gives equal reserve sizes and gradient sums by adding the holes back to a matched remainder. The bans are fixed before the construction. Every prescribed input position has a separate column and the intermediate outputs use reserved clones. Thus each matched column uses at least $h-1$ reserved positions. Identical projections would share at least $h-2\ge1$ reserved labels, impossible.
+\end{proof}
+
+\head{Parking for image sums}
+Suppose only a bounded number of incident supports at a pair need $T$ further clones each. In each incidence park a prescribed number between $T/2$ and $T$ in advance, using disjoint bases from a pool of at least $0.98n$ available labels, one clone per chosen label. We may arrange that for each nonreference support $S$ and $g\ne1$ there are more than twice the number of incident supports in disjoint choices of $x$ parked for $S$ with gx parked for a fixed reference support. Indeed colour each available label independently with each of the prescribed colours with probability $\lfloor T/2\rfloor/(2n)$ per colour, leaving the rest uncoloured. The cycles of left multiplication by $g$ give at least $n/3-0.02n$ disjoint directed pairs inside the pool. The number of witnesses has mean $\Omega(T^2/n)=n^{1-o(1)}$. Chernoff bounds and a union bound over $O_k(n)$ requests suffice, also keeping every colour size below $T/2$. Top up disjointly.
+
+After adding arbitrary survivors to make $T$ per incidence, suppose their combined image sums decompose as gradients on the designated supports. At each pair transfer the required increment $\pi(g)$ to each nonreference list by swapping $x$ with gx from the reference. Earlier changes spoil only two witnesses each. The reference sum is forced. Thus even adaptive image targets can be achieved. Parking removes just the selected clones from the active pool.
+
+
+\subsection{A greedy estimate}\label{greedy}
+Consider an $h$-uniform weighted hypergraph of lifts with $hM$ vertices, allowing nonintegral $M$. At each step choose an available lift proportionally to its weight, remove its vertices, then delete all remaining lifts of its projection. Write
+\[
+ B=M-i,\qquad u=B/M,\qquad d_i=Wu^{h-1}.
+\]
+Our applications have initial weighted degrees near $W$, bounded weighted codegrees, $W=O_k(M)$ and $d_i\to\infty$ uniformly until stopping. Track degrees against $d_i$, freezing the error just before a vertex is removed. We also track the following quantities when required.
+\begin{itemize}
+\item the number of surviving vertices of a fixed set of size $s_0=O_k(W)$ against $s_0 u$,
+\item the surviving weight of a fixed subfamily, rescaled by a fixed factor, against $Y_0 u^h$, where $Y_0=O_k(W)$ is its initial scaled weight and the scaled degrees in this subfamily are bounded.
+\end{itemize}
+Let $E_d$ be the maximum degree error in absolute value. Stop at a deterministic horizon or an error threshold ensuring $E_d=o(d_i)$ before crossing. The total weight is $B(d_i+O(E_d))$. The selection probability at a vertex is $B^{-1}(1+O(E_d/d_i))$ and that of a simultaneous hit at two vertices is $O_k(1/(Bd_i))$.
+
+First count just losses from vertex deletions. For an active vertex of degree $d_x$, sum over the other $h-1$ vertices of each incident lift. Double hits and hits also removing $x$ are bounded by the joint estimate. Counting zero loss on removal of $x$, the conditional expected degree loss is
+\[
+ (h-1)d_x/B+O_k((1+E_d)/B).
+\]
+The target drops by $(h-1)d_i/B+O_k(d_i/B^2)$, with the same order of additional expected error for freezing. Thus the first error drift is $O_k((1+E_d)/B)$. For a scaled subfamily weight $Y$ the expected first loss is $hY/B+O_k(Y(1+E_d)/(Bd_i))$, counting all $h$ vertices. While its error $E_y=o(d_i)$, the drift is $O_k((1+E_d+|E_y|)/B)$. A set count with error $E_s$ has drift at most
+\[
+ O_k\big((|E_s|+u^{2-h}E_d)/B\big)
+\]
+in absolute value, by summing individual probabilities and using $s_0 u/d_i=O_k(u^{2-h})$. We bound the degrees first, so $u^{2-h}$ enters only in an inhomogeneous term.
+
+The first losses are nonnegative and bounded, by codegrees, the scaled degree bound or $h$. Their conditional second moments sum to $O_k(W\sum 1/B)$ since the expected losses are $O_k(W/B)$. This bound also covers the centered first error increments, including the random target drop on survival, as $d_i/B=O_k(1)$. If the total conditional variance is bounded by $V$, the sum of bounded centered increments exceeds $x$ in absolute value with probability at most $2\exp(-\Omega_k(x^2/(V+x)))$ at a given time. This follows by iterating $\E(e^{\lambda X}\mid\text{past})\le\exp(C_k\lambda^2\E(X^2\mid\text{past}))$ for bounded centered increments $X$ and sufficiently small $|\lambda|$, then optimizing.
+
+Each application bounds projection deletions separately. A bound A on initial error plus cumulative martingale and extra deletion errors gives degree errors at most
+\[
+ (1+A)\exp\left(C_k\sum_{j<i}(M-j)^{-1}\right)
+\]
+by iterating the drift estimate. Apply the corresponding inequalities for the other quantities next. All estimates apply through the first crossing, so an improved bound rules out early stopping. Constants here may depend on fixed incidence or quota bounds.
+
+\subsection{Matching on a bounded family}\label{bounded}
+\begin{lemma}\label{sparse}
+Let the number of supports through any pair be bounded by a fixed constant. Put $1\le t\le(\log n)^{10}$ and $m=nt$. Delete at most $\eta m$ clones in each pair from $t$ copies of every label. Suppose the remaining totals are represented by integer quotas $a_S\ge c m$ on the supports, for fixed $c>0$, and the remaining image sums are a sum of gradients there. One may ban at most $\eta d$ columns per tag on each support. For sufficiently small $\eta$ and large $n$ there is a simple realization with these quotas, uniformly in the number of pairs.
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{res} on successive supports excluding all bases previously reserved at the same pair and all labels with no available clone. At most $\eta n+o(n)$ are excluded since each pair has bounded incidence. Put
+\[
+ l_S=a_S-b_S-T,\qquad z=\lfloor T/3\rfloor,\qquad p_S=l_S+z.
+\]
+Park $T-z$ further clones per incidence as above. The active count at $e$ is $M_e=\sum_{S\supset e}p_S=m(1-O(\eta)-o(1))$. Initially exclude lifts on $S$ of any column with two or more reserved bases there. Through any active clone the initial omission fraction on $S$ is $O_k(\eta)+o(1)$ by conditional uniformity at other parts, including when the active clone itself has a reserved base.
+
+Write $D_*=dt^{h-1}$. On $S$ give active lifts weights with degree $mp_S/M_e$ at each active clone of $e$. To see this start with constant $p_S/m$ in the conditional-mean problem, with target $p_S/M_e$. The totals are equal and the correction is $(O_k(\eta)+o(1))p_S/m$ by the inverse above. Multiply by $m/D_*$. Each allowed lift has weight $(1+O_k(\eta)+o(1))p_S/D_*$ and each codegree is bounded by conditional uniformity. This relative weight estimate also holds for arbitrarily small $p_S/m$ if $M_e/m$ and the omission fraction satisfy the same estimates.
+
+\head{Partitioning}
+Write $f_{eS}=p_S/M_e$, bounded below here by a positive constant. Multiply the weights on $S$ by $\prod_{e\subset S}f_{eS}^{-1}$ over its pairs. Independently partition the active clones on each pair uniformly into classes of sizes $p_S$ for its incident supports. On $S$ retain only lifts using its own classes. For each active clone in a part of $S$ monitor the weight through it obeying the partitions in all \emph{other} parts, ignoring whether it is itself assigned to $S$. Its expectation is $m$.
+
+Expose one pair partition at a time. A transposition in this partition changes a monitored conditional expectation by a bounded amount by the codegree bound after scaling. The permutation exposure martingale has bounded increments, by coupling two choices by a transposition. The probability of a change above $n^{0.68}$ during this partition is at most $2\exp(-\Omega(n^{1.36}/m))$ for each quantity. At most $O_k(m)$ quantities are affected. Choose a partition passing all the tests and continue, averaging future choices over fresh independent uniform partitions. Each quantity changes in at most $h-1$ exposures. Thus every assigned clone has degree within $hn^{0.68}$ of $m$. No union bound over the graph is required.
+
+\head{Matching}
+On $S$ run Section~\ref{greedy} with $W=m,M=p_S$ until $l_S$ choices. Here $u\ge z/p_S$ is inverse polylogarithmic or larger. If another clone of the same tag is selected, a surviving clone loses at most $O_k(m/d)$ extra weight from projection deletion, by counting at most $t^{h-1}$ lifts. This occurs at most $t$ times, for total $O_k(t^2)$. Stop additionally at degree error $n^{0.84}$. With high probability every cumulative centered sum is at most $n^{0.68}$ by the variance estimate, since $\sum 1/B=O_k(\log\log n)$ and there are only polynomially many variables and times on this support. Iteration gives error $n^{0.68+o(1)}$, precluding a crossing. Choose a successful execution separately on each support. No two tasks share a clone.
+
+The $z$ survivors per incidence together with the parked clones give $T$. Their combined sums remain in the gradient span by subtraction of the chosen columns and reserves. Apply the parked swaps, then the reserves. No projection can coincide between the greedy and reserve stages since a reserve column uses at least two reserved positions. This gives exactly $l_S+b_S+T=a_S$ on each support.
+\end{proof}
+

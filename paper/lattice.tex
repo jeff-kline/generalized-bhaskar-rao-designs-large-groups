@@ -1,0 +1,63 @@
+\section{Two arithmetic conditions on lists}\label{sec:lattice}
+Allow a graph of pairs $E$ and a family $\HH$ of $k$-cliques on it. Write $A=G/G'$ additively and let $\pi:G\to A$ be the quotient. For demands $y_e(x)$ of nonnegative integers put
+\[
+ m_e=\sum_x y_e(x),\qquad z_e=\sum_x y_e(x)\pi(x).
+\]
+We need $m$ to be a sum with integer coefficients of the incidence vectors of the supports in $\HH$. We also need $z$ to be a sum of gradients on these supports. A gradient on $S$ is $(a_i-a_j)_{ij\subset S}$ with $a_i\in A$, extended by zero. We call these conditions compatibility. They are preserved on subtracting the contributions of actual blocks, provided the residual demands are nonnegative and the blocks use the allowed supports. We will use the following necessary conditions.
+\begin{equation}\label{tests}
+ k-1\mid\sum_{e\ni i}m_e\quad(i\in[v]),\qquad h\mid\sum_e m_e,\qquad
+ \sum_e z_e=0\text{ in }A/2A\quad(k\text{ odd}).
+\end{equation}
+The last condition follows because every point of a clique has even degree when $k$ is odd.
+
+For constant demands $t$ on all pairs the first two are \eqref{arith}. Each homomorphism $A\to\Z/2$ takes $\sum_{x\in G}\pi(x)$ to zero or, for a nontrivial map, to $n/2$ modulo two. If $n$ is twice odd there is a nontrivial map by taking the sign of left multiplication on $G$ and evaluating at an involution. These maps separate $A/2A$. Thus the last test gives exactly \eqref{par}.
+
+\begin{lemma}[Bounded generators]\label{gen}
+On the complete graph, $v\ge k+2$, there is a family of supports of pair degree at most a constant depending on $k$ for which \eqref{tests} suffices for compatibility. For $v$ sufficiently large one can avoid any prescribed bad supports forming at most a sufficiently small constant fraction through each pair.
+\end{lemma}
+\begin{proof}
+Use the square of a cycle on the $v$ points, joining points at cyclic distance one or two. For each two disjoint graph edges $ij,ab$, choose a common set of $k-2$ other points. Include the four supports obtained by adjoining one end of each edge to that set.
+
+In the free abelian group on the pairs modulo these support vectors, let $E_{ij}=E_{ji}$ denote a pair. The four terms give $E_{ia}-E_{ja}=E_{ib}-E_{jb}$. The auxiliary graph remains connected on deleting any two points. Thus the difference of two adjacent rows is constant off their indices. Connecting any two rows by a path avoiding two specified columns gives every mixed difference relation on four distinct indices. Consequently
+\[
+ E_{ij}=B+u_i+u_j.
+\]
+Indeed take $u_1=0$ and $u_i=E_{ij}-E_{1j}$ off $1,i$. Then $E_{1j}-u_j$ is constant by symmetry. Exchanging the two ends of a graph edge in the construction gives $(k-1)(u_i-u_j)=0$. Connectivity kills $(k-1)u_i$ and a single support kills $hB$. This proves the integer assertion.
+
+In the quotient of $A^E$ by the gradients write $E_{ij}(g)$ for the coordinate carrying $g\in A$, using $E_{ji}(g)=E_{ij}(-g)$. For a graph edge ij avoiding a, choose a graph edge ab disjoint from ij, possible by minimum degree four. Varying the potential at a in the two supports selecting a and either $i$ or $j$ identifies the two outgoing coordinates at a. Connectivity off a makes all outgoing coordinates there equal. Reversal gives a negative sign, so a triangle kills twice their common class. One gradient kills $k-1$ copies. This proves the gradient assertion.
+
+There are $O(v^2)$ patterns and each point is a fixed endpoint in $O(v)$. A pair of fixed endpoints occurring together is on opposite edges and has only $O(1)$ uses of this kind. Choose the auxiliary points sequentially by pattern. Reject a point already used as an auxiliary $B_1v$ times and a pair involving a new auxiliary already used $B_2$ times with an auxiliary. Count each use once per pattern. Under uniform distinct choices the former costs $O_k(1/B_1)$ by the total count. Every point has appeared in at most $(B_1+O(1))v+1$ patterns, so the latter costs $O_k((B_1+1)/B_2)$ by exposing one end first. Also each of the four supports is uniform through its two fixed points. Avoiding bad supports thus has small probability cost. Choose $B_1$ large and then $B_2$ large. For bounded $v$ without bans take all supports.
+\end{proof}
+
+If $v=k+1$, exchanging neighbors in the complete family gives the same gradient conclusion. The unsigned coefficients $a_i$ of supports missing $i$ are uniquely determined by
+\[
+ m_{ij}=\sum_l a_l-a_i-a_j.
+\]
+Indeed the kernel has all $a_i$ equal, hence zero. For constant totals $nt$ take $a_i=nt/(k-1)$, integral by \eqref{arith}. For arbitrary demands retain the integral representation condition. By the fixed linear inverse, representable $m_{ij}=M+O(\eta M)$ give $a_i=M/(k-1)+O_k(\eta M)$.
+
+\head{Repairing one pair}
+Put $K=k+2$, $J=\binom{K-2}{k-2}$, $\Delta=\binom K2+\binom Kk$. Within a $K$-set containing $e$ give each $k$-set coefficient $2,-(k-2),(k-1)(k-2)$ according as it contains two, one or zero ends of $e$. The resulting load is $2\binom k2=b$ on $e$, $2\binom{k-1}2-(k-1)(k-2)=0$ on adjacent pairs and $2\binom{k-2}2-2(k-2)^2+(k-1)(k-2)=0$ on disjoint pairs.
+
+\head{Rounding}
+In a zero-one matrix with at most $\Delta$ ones per column we can round a real vector within floors and ceilings while changing each row sum by at most $\Delta$. Preserve the rows involving more than $\Delta$ fractional variables. There are fewer such equations than variables. Move in a nonzero kernel direction until another variable hits a bound. A dropped row can thereafter change by at most $\Delta$. We shall also round a nonnegative matrix with integer margins within floors and ceilings preserving both margins exactly. Move alternately along cycles of fractional entries until an entry is integral. Such a cycle exists whenever needed, as no row or column has just one fractional entry. Zeros are preserved.
+
+\begin{lemma}[Quotas]\label{quota}
+Suppose a graph of pairs has a bounded pair-degree family of generators carrying the required integer and gradient vectors. Let $r\ge1$, $r\le P/2$, and suppose $m_e=nr(1+O(\eta))$. Fix a large constant $L$ and put $m_0=L\max(1,r/d)$. Suppose a multiset of $K$-cliques, called sites, gives each pair $m_0(1+O(\eta))+O(\Delta)$ incidences and each $k$-set at most $m_0 J/D+\Delta+1$ incidences. The constants in these errors are fixed. Include all $k$-sets of the sites with the generators, taking distinct supports. For $L$ sufficiently large, $\eta$ sufficiently small and $n$ sufficiently large, there are positive integer quotas $a_S$ with the required pair sums and
+\[
+ a_S\asymp_k nr/m_0,\qquad a_S/n\le3d/5.
+\]
+The number of distinct incident supports at each pair is comparable to $m_0$. Comparisons may depend on the fixed parameters of the construction.
+\end{lemma}
+\begin{proof}
+Each support lies in boundedly many sites as $r\le Dd/2$. Counting the $J$ incidences per site at a pair proves the comparison. Put $a_*=nr/m_0$, which tends to infinity uniformly. Start with any integral representation of $m$ and keep only the residues of the coefficients between zero and $b-1$. On each support outside the sites add a multiple of $b$ within $b$ of $\gamma a_*$, for a small fixed $\gamma>0$. The remaining pair loads are multiples of $b$ of size $nr(1+O_k(\eta+\gamma+1/a_*))$. The residue cost per pair is $O_k(m_0)$ and the extra generators have bounded pair degree.
+
+Divide each remaining pair load as evenly as possible in multiples of $b$ among its incident sites. On each site start every $k$-set at a multiple of $b$ within $b$ of $a_*/J$. Correct the discrepancies by the isolated-pair vectors just proved. Each pair total requested there is $a_*(1+O_k(\eta+\gamma+\Delta/L))+O_k(1)$, and a site has only boundedly many pairs. Hence each resulting coefficient is $(a_*/J)(1+O_k(\eta+\gamma+\Delta/L+1/a_*))$. Take the relative error below $1/20$. Combining copies gives the comparison and on every site support the mean is at most
+\[
+ b/n+(1+1/20)(m_0J/D+\Delta+1)r/(Jm_0)
+ \le b/n+(1+1/20)(d/2+(\Delta+1)d/(JL))<3d/5.
+\]
+The supports outside the sites also satisfy the bound. This reduction modulo $b$ removes any dependence on the size of the initial integer coefficients.
+\end{proof}
+
+On the complete graph with $v\ge k+2$, uniform weights $m_0/\binom{v-2}{K-2}$ on all sites have pair load $m_0$ and support load $m_0J/D$. The first rounding observation gives the required sites. We will also use the construction with some sites forbidden and on a graph of reserved pairs.
+

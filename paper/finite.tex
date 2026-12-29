@@ -1,0 +1,34 @@
+\section{Bounded groups and finite exceptions}\label{sec:finite}
+It remains to prove Theorem~\ref{exist} for bounded $n$. We may fix $G$ since only finitely many groups of bounded order occur up to isomorphism. For large $v$ put
+\[
+ \lambda=\operatorname{lcm}\left(\frac{k-1}{\gcd(k-1,v-1)},\frac h{\gcd(h,F)}\right).
+\]
+An ordinary index is admissible precisely when divisible by $\lambda$, and $\lambda$ divides $b$ and $D$. By complementation take $0\le t\le P/2$. Put $u=t\bmod(d\lambda)$. This is admissible, since $d\lambda$ meets the divisibilities and $d$ is even when the parity test matters. There are only finitely many $u$.
+
+\head{A remainder with distinct supports}
+For $u>0$ use the superpure coloured digraph decomposition theorem of Lamken--Wilson and Hartmann in the form of \cite[Theorem 3]{chee}. Use colours $G\times[u]$ and all bidirected signed $k$-cliques with colour $(g_i g_j^{-1},s_{ij})$ on each arc. Slots $s_{ij}$ are chosen independently in the two directions. We verify the required positive rational combination and the degree and arc divisibilities.
+
+Uniform potentials and slots give every colour the same positive expected number of arcs. The distribution has full support, so scaling gives the positive rational combination for the all-ones vector. For the degree condition take $v-1$ copies of every outgoing colour and group them in sets of size $k-1$, possible by \eqref{arith}. Fix a central potential, choose the others for the required outgoing labels and use the same slots on the reverse arcs. Incoming labels are inverted, giving the same totals.
+
+For the total arc vector first ignore slots. Use a formal generator $E_{[x]}$ for an inverse orbit $\{x,x^{-1}\}$, mapping to one arc of each label, two if equal. The target is the image of $uF\sum_{x\in G}E_{[x]}$. Modulo the integer span of signed clique orbit counts, $h E_{[1]}=0$. Write $f(x)=E_{[x]}-E_{[1]}$. One changed potential gives $(k-1)f(x)=0$. Comparing two changes with the two single changes gives $f(xy^{-1})=f(x)+f(y)$. Thus $2f=0$ and $f$ is additive. It vanishes for even $k$ and otherwise factors through $A/2A$. The same parity calculation as in Section~\ref{sec:lattice} kills the centered sum and \eqref{arith} kills the identity term.
+
+Restore slots arbitrarily on this integer representation. Each base label has total $uv(v-1)$. Changing a single arc's slot supplies every transfer between slots of a given label, so each slot can receive $v(v-1)$. For the nonnegative gcd formulation add enough copies of a strictly positive integral uniform combination obtained by clearing denominators above. The resulting target and the added target are both divisible by the gcd, hence so is their difference.
+
+We obtain the required decomposition for large $v$. Forget slots and read either direction of each pair. Superpurity means distinct copies share at most two points, giving distinct supports since $k\ge3$. These form an ordinary design of index $nu$. Use the empty design when $u=0$.
+
+\head{Partitioning unused supports}
+Remove those supports from the complete $k$-graph, leaving a simple 2-design of index $D-nu$. Apply \cite[Theorem 7.10]{keevash} to the remaining $k$-graph with full injection complex, $q=k$, $r=2$ and target index $\lambda$. For $0\le i\le2$ the numbers
+\[
+ Z_i=\lambda\binom{v-i}{2-i}\big/\binom{k-i}{2-i}
+\]
+are integers, and each $i$-set has degree $(D-nu)Z_i/\lambda$, a multiple of $Z_i$ since $\lambda\mid D,nu$. For extendability \cite[Definitions 2.9--2.10]{keevash} every additional required $k$-face has a free vertex. Each $(k-1)$-set lies in at most $nu$ removed supports since it contains a pair. With a fixed injection on the roots and $j$ free vertices, expose one such free vertex last. The failures at the specified face are $O_{k,n,u}(v^{j-1})$. At the fixed rank there are boundedly many faces, giving $(1-o(1))v^j$ extensions, with the zero-free-vertex case immediate. Thus a sufficiently small fixed positive extendability parameter works, and multiplicities are at most one.
+
+There are $(D-nu)/\lambda$ layers of ordinary index $\lambda$. Select $(t-u)/(d\lambda)$ of them, possible once $D\ge2nu$. Use all signings of each selected support. This adds index $t-u$ without repeats.
+
+\head{Repetitions}
+The least positive admissible signed index divides $2\lambda$ and generates all admissible indices. When $v$ or $n$ is sufficiently large this least index is below $P$, so stack its simple solutions. For the remaining finitely many $(G,v)$ work in the free abelian group on tags modulo all signed block vectors. The identity-label portion $nt\sum_e E_e(1)$ vanishes by Section~\ref{sec:lattice}. Put $f_{ij}(x)=E_{ij}(x)-E_{ij}(1)$ with reverse orientation defined by inversion. Comparing a double change in one block against the single changes gives
+\[
+ f_{ij}(xy^{-1})=f_{ij}(x)+f_{ij}(y^{-1}).
+\]
+Thus each coordinate factors through $A$ and single changes kill all gradients. By compatibility the centered part vanishes as well. Consequently each admissible demand has an integer representation. For every admissible residue modulo $P$ choose one at its least nonnegative representative. Adding one of each signed block increases $t$ by $P$ and every coefficient by one. This makes all coefficients nonnegative for sufficiently large admissible $t$. Simple indices here are bounded by $P$. Taking the maximum of the finitely many thresholds proves Theorem~\ref{exist}.
+

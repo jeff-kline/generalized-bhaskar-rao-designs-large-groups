@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite this work using the version information below."
+title: "The generalized Hall–Paige conjecture and Bhaskar Rao designs over large finite groups"
+type: software
+version: "1.0.0"
+repository-code: "https://github.com/jeff-kline/generalized-bhaskar-rao-designs-large-groups"
+authors:
+  - family-names: Kline
+    given-names: Jeffery
+license: GPL-3.0-only
+keywords:
+  - generalized Bhaskar Rao designs
+  - Hall-Paige conjecture
+  - group divisible designs
+  - difference matrices
+  - absorption method

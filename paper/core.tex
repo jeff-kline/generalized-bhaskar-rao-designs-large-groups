@@ -1,0 +1,54 @@
+\section{Counting with arbitrarily many points}\label{sec:core}
+
+Suppose $v>n$ and $1\le t\le(\log(nv))^{10}\le(2\log v)^{10}$. Reserving even a small fraction of the labels at each pair could cost too much when $\log v$ is large compared with $n$. We reserve entire pairs instead.
+
+Put $\ell=\lceil(\log v)^3\rceil$, $\tau=1/(8k)$, $s=\lfloor v/(\ell+\tau)\rfloor$. Split the points into $\ell$ equal parts of size $s$ called petals and a core $C$ of size $c=v-\ell s=(\tau+o(1))s$. Reserve all pairs within $C$, within any petal and between $C$ and any petal. Write $H$ for this graph and $J$ for the complementary graph of interpetal pairs. Then $|H|=O_k(F/\ell)$, counting edges.
+
+\begin{lemma}\label{reservoir}
+For a sufficiently small fixed $\xi>0$ suppose at each pair of $H$ there are at most $t$ copies of any label and at most $\xi nt$ copies missing from $t$ copies of all labels. If \eqref{tests} holds, taking demands zero off $H$, there is a simple realization using only supports inside $H$.
+\end{lemma}
+\begin{proof}
+\head{Generators}
+Use the bounded generators of Lemma~\ref{gen} within $C$ and separately within each petal. In the unsigned quotient the core pairs have form $E_{ab}=B_0+u_a+u_b$ and the pairs of petal $i$ have form $E_{xy}=B_i+w_x+w_y$. All potentials are killed by $k-1$ and bases by $h$.
+
+For each core vertex a and each edge xy of the squared cycle in petal $i$ choose a further petal point $z$ and $k-2$ other petal points. Adjoin those $k-2$ points to the four choices of one of $a,z$ and one of $x,y$. This gives $E_{ax}-E_{ay}=w_x-w_y$. By connectivity $E_{ax}=B_i+w_a+w_x$ for a private copy $w_a$ in petal $i$. Exchanging a and $z$ in one support gives $(k-1)(w_a-w_z)=0$.
+
+For each petal take a connected nonbipartite spanning graph of bounded degree on $C$, with these graphs pairwise edge-disjoint. For instance take successive Hamilton cycles, using the minimum degree bound $c/2$ in the remaining graph. For even $c$ add an unused chord joining vertices of the same parity in the cycle. At most $3\ell=o(c)$ neighbors at a vertex are used. For each edge ab of this graph add one support on $a,b$ and $k-2$ petal points. Its relation gives
+\[
+ B_0+u_a+u_b=B_i+w_a+w_b,
+\]
+since if all pairs had the petal expression the sum would be $hB_i+(k-1)\sum w=0$. Thus $w_a-u_a$ agrees along every even walk and is constant, say $z_i$, on $C$ by connectivity and nonbipartiteness. Now $2z_i=B_0-B_i$ and $(k-1)z_i=0$. Replacing $w_x$ by $w_x-z_i$ at petal points gives a common base $B_0$ and global potentials. This proves the integer span assertion without division by two.
+
+For gradients the core and each isolated petal already each have one common class of outgoing coordinates at any given image, killed by 2 and by $k-1$. The comparison exchanging a and $z$ at $x$ identifies the cross-pair class with the petal class up to sign. For odd $k$ an outgoing potential at a on the support with two core points identifies the core and petal classes, since $k-2$ is odd. For even $k$ they vanish. This proves the gradient assertion.
+
+The auxiliary choices have bounded pair incidence by the argument of Lemma~\ref{gen} within each petal. Indeed there are $O_k(s^2)$ new patterns per petal, each vertex fixed in $O_k(s)$ of them. The fixed pairs actually occurring together, ax and ay or ab, have bounded multiplicity. Draw auxiliaries from the petal with the same $B_1s,B_2$ exclusions. Only core pairs could accumulate across petals and their new uses belong to the disjoint spanning graphs.
+
+\head{Sites and quotas}
+Use $K=k+2$ and $m_0=L_0\max(1,t/d)$ for a sufficiently large constant $L_0$. Give sites internal to $C$ uniform weights supplying pair load $m_0$. In each petal give sites with one core point and $K-1$ petal points uniform weights giving cross pairs the same load. The induced load at an internal petal pair is
+\[
+ m_0 c(K-2)/(s-1)<m_0/2.
+\]
+Supply the rest by uniform sites entirely inside the petal. A fixed $k$-support sees mass $O_k(m_0/s^{k-2})=o(1)$ since $c\asymp_k s$ and $t$ is at most polylogarithmic in $v$. No site uses two petals and no site meeting a petal has two core points.
+
+Round these weights as in Section~\ref{sec:lattice}. Each $k$-set sees at most $\Delta+1$ copies. Apply Lemma~\ref{quota} with $r=t$ and the generators just obtained. Every positive mean is comparable to $\min(t,d)/L_0$ and at most $3d/5$. If $t>(\log n)^{10}/2$ these means tend uniformly to infinity. Use the proportional list split, rounding, swaps and Lemma~\ref{lists} as in Section~\ref{sec:global}, with no bans. Otherwise the support family has bounded incidence and the quotas are a fixed positive fraction of $m$. Apply Lemma~\ref{sparse}. Choosing $\xi$ small enough proves the lemma.
+\end{proof}
+
+\subsection{The interpetal prefix}
+On clones at the pairs of $J$ use supports meeting $k$ different petals. Each clone has degree
+\[
+ D'=\binom{\ell-2}{k-2}s^{k-2}dt^{h-1}
+ =(1+O_k(1/\ell))DD_*.
+\]
+Two distinct clones at a pair have codegree zero. For different pairs at least one extra point must be present at cost $O_k(1/v)$, and conditional on the support the second clone is uniform. Thus codegrees are $O_k(D'/(mv))$. Put $W=mv$ and give every lift weight $W/D'$. This gives degree $W$ and bounded weighted codegrees.
+
+Let $M=m|J|/h$. Run Section~\ref{greedy} until $i_*=\lfloor(1-v^{-\alpha})M\rfloor$ for a sufficiently small constant $\alpha>0$. Track degrees and the number of surviving clones incident with each petal point, the latter with initial size $m(\ell-1)s\le W$. Set the additional stopping threshold at $Wv^{-1/4}$ and take $\alpha(h-1)<1/8$. The extra projection deletion costs a surviving clone at most $t^{h-1}W/D'$ for each selection of another copy of its tag. Thus the total cost is $O_k(Wt/P)\le Wv^{-1+o(1)}$.
+
+The conditional variance sums of centered first error increments are $O_k(W\log v)$ by Section~\ref{greedy}. With high probability all cumulative centered sums are at most $Wv^{-2/5}$ in modulus. The exponent is at least of order $Wv^{-4/5}/\log v$, $W\ge v$, and there are polynomially many variables and times since $n<v$. Iteration for degrees costs at most $\exp(C_k\sum 1/B)=O_k(v^{C_k\alpha})$. Insert this estimate into the set-count drift, using $u^{2-h}\le v^{(h-2)\alpha}$, and iterate again. The bound for both errors is $O_k(Wv^{-2/5+C'_k\alpha}\log v)$. Choose $\alpha$ with $C'_k\alpha<1/10$. This precludes a first crossing. Each petal point has at most $2Wv^{-\alpha}$ surviving incident clones at the end. The total weight formula and the value of $D'$ give the required conditional prefix probabilities.
+
+\subsection{Closing the remaining pairs}
+For each remaining clone on an interpetal pair xy choose one block on $x$,$y$ and $k-2$ core points with its required quotient at xy. This uses just one interpetal pair. There are $O_k(mv^{2-\alpha})$ choices to make and a petal point is used at most $2mv^{1-\alpha}$ times. Avoid core points already used $mv^{1-\alpha/2}$ times. Their fraction in $C$ is $O_k(v^{-\alpha/2}\ell)=o(1)$. Forbid reserved pairs already used at least $\xi m/2$ times. At any endpoint there are $O_k(v^{1-\alpha/2}/\xi)=o(c)$ such neighbors by the point bounds. A uniform choice of distinct core points passes these tests with probability $1-o(1)$. An overshoot of one still leaves each pair load at most $\xi m$.
+
+Choose the signing uniformly conditional on the required tag. At each further pair the label is uniform, so avoiding exhausted labels costs at most $h\xi$. Over the joint uniform draw of core set and signing before rejection, the probability of repeating any earlier block at this interpetal tag is at most $t/(\binom c{k-2}d)=o(1)$. The prefix used no core points. Thus we can always make the choice and assign unused clones at its other pairs.
+
+The remaining demand is on $H$ and passes \eqref{tests} by subtraction. Apply Lemma~\ref{reservoir} and lift to the remaining clones. The three stages use distinct types of support. Every good prefix therefore extends. Since $M/a=1-O_k(1/\ell)$ and $i_*/M=1-v^{-\alpha}+O(1/M)$, both losses are $o(1/\log(nv))$. The prefix calculation in Section~\ref{sec:count} proves the lower bound. This completes Theorem~\ref{count}.
+

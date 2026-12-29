@@ -1,0 +1,53 @@
+\section{Completion with nonconstant demands}\label{sec:global}
+
+\begin{theorem}\label{global}
+Fix $0<\beta<1/2$. There is $\eta>0$ depending only on $k,\beta$ such that for all sufficiently large $n$ the following holds on the complete graph, uniformly in $v>k$. Suppose nonnegative integer demands compatible on the full family satisfy for some real $1\le r\le P/2$
+\[
+ \sum_x|y_e(x)-r|\le\eta nr,\qquad y_e(x)\le(1+\eta)r .
+\]
+Suppose the forbidden blocks $V$ satisfy $|V[e]|\le\eta nP$ at every pair and
+\[
+ \deg_V(e,x)+y_e(x)\le(1-\beta)P\qquad\text{whenever } y_e(x)>0 .
+\]
+There is a simple realization avoiding $V$.
+\end{theorem}
+
+This implies Theorem~\ref{comp}. Take $\beta=1/4$ and subtract $U$ from the full target $t$, assuming $1\le t\le P/2$. Add $U$ to the ban. The resulting forbidden degree plus residual demand is at most $t+\eps_k P$. The total ban condition follows by summation for $\eps_k$ sufficiently small. Restore $U$ at the end. The index-zero case is empty. The full set of columns has index $P$, so complementation exchanges the two prescriptions and preserves admissibility. In particular this proves Theorem~\ref{exist} for large $n$ and simple designs.
+
+\subsection{Covering exceptional labels}
+We use the following observation twice. Suppose the demand errors have parameter $\nu$ as in Theorem~\ref{global}, and at most $\nu n$ labels per pair have been marked. With the given slack $\beta$ we can fill these labels completely, using $o_{\nu\to0}(1)nr$ blocks through each pair, for sufficiently large $n$. In addition we can avoid a family occupying at most $\beta D/4$ supports at each pair.
+
+Work on one marked label at a time, never hitting another marked label. Count loads of the blocks added in this stage. At most $2\nu nr$ choices are targeted at each pair. Put $p=\nu^{1/2},q=\nu^{1/4},s=\nu^{1/8}$. Avoid any additional point of load at least $pvnr$, any other pair of load at least $qnr$ and, on each such pair, any marked label, exhausted label or label of load at least $sr$. A point's load never exceeds $pvnr+1+2\nu vnr$, since only targeted steps through that point can add after crossing the threshold. Similarly a pair has load at most $qnr+1+2\nu nr$.
+
+Draw uniformly at the designated tag. The fraction of overloaded additional points is $O_k(\nu/p)$ by the total number of steps. The fraction of overloaded neighbors at any point is $O_k((p+\nu+1/(vnr))/q)$ by the point load bound. This also bounds the probability for a pair of additional points up to a bounded factor. On any other pair the label is uniform conditional on the support. The exhausted fraction is at most $\nu+q+2\nu+1/(nr)$, since for each such label the initial absolute error plus its load is at least $r$. The fraction at or above the load threshold is at most $(q+2\nu+1/(nr))/s$. These costs are small when $\nu$ is small and $n$ sufficiently large. Original bans and repetitions at the designated tag forbid at most $(1-\beta)P$ choices. Even avoiding the extra family, a choice exists.
+
+First mark every label with banned degree above $\eps_0P/3$, for a small constant $\eps_0$. There are at most $3\eta n/\eps_0$ per pair. Apply the observation and subtract the blocks. In the enlarged ban drop all blocks meeting a zero-demand tag, since none can be used again. In particular all newly chosen blocks drop out. We may start afresh with demand error and maximum banned degree fraction both at most $\eps_0$, by taking $\eta$ sufficiently small. Compatibility persists. We now have slack at least $1/3$.
+
+\subsection{Selecting supports}
+We give the argument for $v$ sufficiently large in terms of $k$, treating bounded $v$ below. Call a cell $(S,e,x)$ dead if the banned degree on support $S$ at that tag exceeds $\zeta d$. A tag has at most $(\eps_0/\zeta)D$ dead cells. Call $S$ bad if more than $\lambda n$ cells are dead at one of its pairs. A bad $S$ has more than $\lambda\zeta nd$ bans on it, so the number of bad supports through any pair is at most $\eps_0D/(\lambda\zeta)$.
+
+Choose good generators by Lemma~\ref{gen}. Use the site construction of Lemma~\ref{quota} but delete sites containing any bad support before rounding. The fraction lost through a fixed pair is $O_k(\eps_0/(\lambda\zeta))$. Indeed a $k$-set in a uniformly random site through that pair is uniform conditional on which of the two root points it contains. The bad proportion given a single point or no points is bounded by summing the pair bound, and excluding the other roots costs only a bounded factor. Union bound over the $k$-sets of the site. The rounding therefore gives the required load estimates. Write $\HH$ for the resulting family of distinct supports. Its incidence counts $q_e$ satisfy $c_1m_0\le q_e\le c_2m_0$ for fixed positive constants.
+
+Mark a tag if it is dead on more than $\delta q_e$ incident members. At most $\lambda n/\delta$ labels per pair are marked. Choose $\delta<1/(2c_2 L)$, so when $r\le d$ even one dead cell marks its tag. If any mark occurs then
+\[
+ \delta c_1m_0<(\eps_0/\zeta)D.
+\]
+Thus the \emph{entire} family has at most $D/12$ supports through any pair for sufficiently small $\eps_0$. Apply the preceding observation with slack $1/3$, avoiding $\HH$ throughout. These blocks need no new bans inside the family. If there are no marks take no action. By choosing $\lambda/\delta$ and $\eps_0$ small, the remaining demand error parameter can be made smaller than any fixed $\omega>0$. Positive labels have at most $\delta q_e$ dead cells.
+
+Lemma~\ref{quota} now supplies quotas $a_S$ for these new totals. The generator property also supplies the image decomposition. We will assign zero copies in every dead cell. We may thus discard bans on columns meeting dead cells, leaving local bans of maximum degree $\zeta d$.
+
+\subsection{Allocating the lists}
+If $r\le(\log n)^{10}/2$, the incidence counts are bounded. Set $t'=\lfloor(1+\omega)r\rfloor$. Each demand is at most $t'$ and the average is at least $(1-\omega)r$, so at most $2\omega nr$ clones are missing per pair. Every dead cell now concerns an exhausted label. Every quota is at least a fixed fraction of $nt'$. Lemma~\ref{sparse} applies.
+
+For larger $r$ each positive mean $\mu_S=a_S/n$ tends uniformly to infinity. At a pair write $u_i$ for its residual label multiplicities, $c_j$ for its incident quotas and $M=\sum_i u_i=\sum_j c_j$. Omit zero rows. Start with the fractional split $f_{ij}=u_i c_j/M$. Each row is forbidden an $O_k(\delta)$ fraction of the column margin mass by comparability of the quotas. Each column loses an $O_k(\lambda)$ fraction of the row margin mass.
+
+For each dead cell $(i,j)$ transfer its mass to live cells as follows. Sample a row $l$ and column $p$ with product probabilities $u_l c_p/M^2$ conditional on $(i,p),(l,j),(l,p)$ all live. Move the mass off $(i,j)$, add it to $(i,p)$ and $(l,j)$ and subtract it from $(l,p)$. Use the average of these transfers and add all moves simultaneously. The minimum acceptance probability is $1-O_k(\delta+\lambda)$. At a live cell $(x,y)$ the first type of gain divided by $f_{xy}$ is at most the lost column fraction of row $x$ divided by this minimum probability. The second type obeys the analogous estimate for column $y$. The loss ratio is at most the sum of all dead masses divided by $M$ and the same probability. Thus each live cell is multiplied by $1+O_k(\delta+\lambda)$, with all margins preserved.
+
+Round preserving both margins and zeros. In column $j$ the resulting list has total absolute deviation from $c_j/n$ at most $O_k(\omega+\delta+\lambda)c_j+n$ and maximum entry at most $(1+O_k(\omega+\delta+\lambda))c_j/n+1$. To achieve the prescribed gradient sums pass corrections along consecutive lists at the pair. To add $\pi(g)$ to one list and subtract it from the next, exchange $x$ and gx, requiring both labels present in both lists. More than $9n/10$ labels are initially present in each list for sufficiently small constants. After an earlier swap the intersection of two lists still exceeds half the group and contains a suitable $x$ and gx. No dead cell is used. Each list participates at most twice and the last sum is forced. Lemma~\ref{lists} applies on each support because $\mu_S\le3d/5$. Combining these solutions and restoring the preliminary blocks proves the claim.
+
+\head{Bounded v}
+After the first cleaning a global bound $\eps_0 P$ implies the local one with constant $\eps_0D$. Use all supports. For $v=k+1$ use the fixed inverse in Section~\ref{sec:lattice}. For $v\ge k+2$ start with any integer representation reduced modulo $b$, round each coefficient within $b$ of $nr/D$ in that residue class and correct the remaining pair discrepancies by the isolated pair vectors. This gives $a_S=nr/D+O_k(\eps_0 nr+1)$ with the bound on $v$ fixed. The gradient condition holds on the full family. Use the same allocation argument with no dead cells, taking $\eps_0$ small.
+
+\head{Order of constants}
+Fix generators, bounded-$v$ cutoff, $L$ and the seed parameter $\gamma$ first, using rough factor-two bounds for site loads. The comparison constants and the lower fraction of $nt'$ in the sparse case are now fixed. Take $\zeta$ small enough for both local lemmas and $\omega$ for the list errors. Next take $\delta$ small for the transfers and the marking rule, then $\lambda$ small for the second cleaning. Finally choose $\eps_0$, then $\eta$ and then $n$. This proves Theorem~\ref{global}. The allocation proof also works on another graph of pairs when the same quotas and gradients are available and there are no bans.
+
