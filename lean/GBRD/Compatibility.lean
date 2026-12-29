@@ -46,7 +46,7 @@ theorem sum_card_uses (U : Finset (SBlock k v G)) (i j : Fin v) :
   congr 1
   ext b
   simp only [mem_filter]
-  exact and_congr_right fun _ => and_assoc
+  exact and_congr_right fun _ => and_assoc.symm
 
 omit [Fintype G] in
 /-- A block uses some tag, when `k ≥ 2`. -/
