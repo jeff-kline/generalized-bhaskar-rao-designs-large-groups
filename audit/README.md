@@ -24,7 +24,7 @@ Codex, 29 December 2026: [search record](P1-SEARCH-LOG.md). We search for and cr
 
 ## Check of the public claims
 
-A third fresh Codex examiner, 29 December 2026, tested each statement in the abstract, Sections 1 to 3, the README and the release records at commit 7a41e7d against the theorems, sources and reports, taking the proofs as given: [report](reviews/claims-check.md). It found no error in the abstract, the introduction or the statements of the theorems beyond imprecise wording, one wrong sentence in the README's summary of the completion theorem, which omitted that the two sets of blocks must be disjoint, and wrong or overstated sentences in the records. All its corrections were applied, some in slightly different words, except that the citation file keeps the version number 1.0.0 and says that it is a candidate.
+A third fresh Codex examiner, 29 December 2026, tested each statement in the abstract, Sections 1 to 3, the README and the release records at commit 7a41e7d against the theorems, sources and reports, taking the proofs as given: [report](reviews/claims-check.md). It found imprecise sentences in the abstract, the introduction and the text of Section 2, two overstated sentences about earlier work in the README, one wrong sentence in the README's summary of the completion theorem, which omitted that the two sets of blocks must be disjoint, and wrong or overstated sentences in the records. All its corrections were applied, some in slightly different words, except that the citation file keeps the version number 1.0.0 and says that it is a candidate.
 
 ## Checks of the working notes
 
