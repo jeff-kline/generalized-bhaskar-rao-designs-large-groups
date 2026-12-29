@@ -6,7 +6,7 @@ After publication, report a correction through the repository issue tracker and 
 
 ## Versions
 
-- 1.0.0: release candidate prepared 29 December 2026. This version has not been released or archived.
+- 1.0.0: released 29 December 2026, [doi:10.5281/zenodo.25769144](https://doi.org/10.5281/zenodo.25769144).
 
 The [review record](audit/README.md) links the corrections made to the proofs before the first release and their recheck.
 
