@@ -83,8 +83,9 @@ theorem theorem_one {k : ℕ} (hk : 3 ≤ k) (hR : Realization k) (hB : BoundedG
   · have hlt : Fintype.card G < N := by omega
     let e : Fin (Fintype.card G) ≃ G := (Fintype.equivFin G).symm
     let gs : Group (Fin (Fintype.card G)) := e.group
-    let f : @MulEquiv (Fin (Fintype.card G)) G gs.toMulOneClass.toMulOne.toMul _ :=
-      e.mulEquiv
+    -- `Fin n` has its own multiplication; the transferred one has to take precedence
+    let : Mul (Fin (Fintype.card G)) := gs.toMulOneClass.toMulOne.toMul
+    let f : Fin (Fintype.card G) ≃* G := e.mulEquiv
     let s : (Σ n : Fin N, Group (Fin (n : ℕ))) := ⟨⟨Fintype.card G, hlt⟩, gs⟩
     have hs : M s ≤ univ.sup M := le_sup (f := M) (mem_univ s)
     have hmax : M s ≤ max v t := by
