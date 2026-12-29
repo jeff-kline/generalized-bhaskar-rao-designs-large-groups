@@ -52,7 +52,7 @@ theorem eventually_isDesign_iff (hk : 3 ≤ k) (hv : k < v) :
         (f := fun r : ℕ => if h : ∃ c : SBlock k v G → ℤ, IsIntDesign c (r : ℤ)
           then ∑ b, (h.choose b).natAbs else 0)
         (fun _ _ => Nat.zero_le _) (Finset.mem_range.2 (Nat.mod_lt t hPpos))
-      simp only [← hr, dif_pos hex] at h2
+      simp only [← hr, dite_eq_left hex] at h2
       exact h2
     exact le_trans (Finset.single_le_sum (f := fun b => (hex.choose b).natAbs)
       (fun _ _ => Nat.zero_le _) (Finset.mem_univ b)) h1

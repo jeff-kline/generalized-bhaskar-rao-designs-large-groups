@@ -47,8 +47,8 @@ theorem normalize (S : Finset (Fin v)) (hS : S.card = k) (g : Fin v → G) :
     ∃! b : SBlock k v G, b.supp = S ∧
       ∀ i ∈ S, ∀ j ∈ S, b.pot i * (b.pot j)⁻¹ = g i * (g j)⁻¹ := by
   let p : Fin v → G := fun i => if h : i ∈ S then g i * (g (S.min' ⟨i, h⟩))⁻¹ else 1
-  have hp : ∀ i (h : i ∈ S), p i = g i * (g (S.min' ⟨i, h⟩))⁻¹ := fun i h => dif_pos h
-  have hoff : ∀ i, i ∉ S → p i = 1 := fun i h => dif_neg h
+  have hp : ∀ i (h : i ∈ S), p i = g i * (g (S.min' ⟨i, h⟩))⁻¹ := fun i h => dite_eq_left h
+  have hoff : ∀ i, i ∉ S → p i = 1 := fun i h => dite_eq_right h
   have hmin : ∀ i ∈ S, (∀ j ∈ S, i ≤ j) → p i = 1 := by
     intro i hi h
     have hm : S.min' ⟨i, hi⟩ = i := le_antisymm (S.min'_le i hi) (S.le_min' _ _ h)

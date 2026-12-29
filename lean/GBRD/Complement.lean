@@ -11,6 +11,7 @@ namespace GBRD
 
 variable {k v t : ℕ} {G : Type} [Group G] [Fintype G]
 
+omit [Fintype G] in
 /-- A block is determined by its support and its quotients. -/
 theorem SBlock.eq_of_quot (b b' : SBlock k v G) (hs : b.supp = b'.supp)
     (h : ∀ a ∈ b.supp, ∀ c ∈ b.supp, b.pot a * (b.pot c)⁻¹ = b'.pot a * (b'.pot c)⁻¹) :
@@ -85,7 +86,7 @@ theorem card_filter_uses (hk : 2 ≤ k) (i j : Fin v) (hij : i < j) (x : G) :
         Finset.mem_erase.2 ⟨haj, Finset.mem_erase.2 ⟨hai, ha⟩⟩
       have h2 : a ∈ (b'.supp.erase i).erase j := hT ▸ h1
       have h3 := congrFun hf a
-      simp only [if_pos h1, if_pos h2] at h3
+      simp only [ite_eq_left h1, ite_eq_left h2] at h3
       exact h3
     refine SBlock.eq_of_quot b b' hs (fun a ha c hc => ?_)
     have e : ∀ p : Fin v → G, p a * (p c)⁻¹ = (p a * (p j)⁻¹) * (p c * (p j)⁻¹)⁻¹ := by
@@ -128,11 +129,11 @@ theorem card_filter_uses (hk : 2 ≤ k) (i j : Fin v) (hij : i < j) (x : G) :
         Finset.mem_insert_of_mem (Finset.mem_insert_of_mem ha)
       have hai : a ≠ i := fun h => hiT (h ▸ ha)
       have haj : a ≠ j := fun h => hjT (h ▸ ha)
-      rw [if_pos ha, hbq a haS j hj, hgj, inv_one, mul_one]
+      rw [ite_eq_left ha, hbq a haS j hj, hgj, inv_one, mul_one]
       simp [hg, hai, haj]
-    · rw [if_neg ha]
+    · rw [ite_eq_right ha]
       have := hf a
-      rw [if_neg ha, Finset.mem_singleton] at this
+      rw [ite_eq_right ha, Finset.mem_singleton] at this
       exact this.symm
 
 /-- The full set of signed blocks is a simple design of multiplicity `P`. -/
@@ -169,6 +170,7 @@ theorem isSimpleDesign_compl_iff (hk : 2 ≤ k) (hv : 2 ≤ v)
     have h2 := key i j hij x
     omega
 
+set_option linter.unusedSectionVars false in
 /-- The only simple design of multiplicity `0` is empty. -/
 theorem isSimpleDesign_zero_iff (hk : 2 ≤ k) (B : Finset (SBlock k v G)) :
     IsSimpleDesign B 0 ↔ B = ∅ := by

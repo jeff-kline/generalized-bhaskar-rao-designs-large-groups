@@ -60,9 +60,9 @@ theorem card_pairs_at (S : Finset (Fin v)) (a : Fin v) (ha : a ∈ S) :
     rw [Finset.mem_erase] at hc
     rw [Finset.mem_filter, mem_pairs]
     by_cases h : c < a
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       exact ⟨h, ⟨hc.2, ha⟩, Or.inr rfl⟩
-    · rw [if_neg h]
+    · rw [ite_eq_right h]
       have h' : a < c := lt_of_le_of_ne (not_lt.1 h) (Ne.symm hc.1)
       exact ⟨h', ⟨ha, hc.2⟩, Or.inl rfl⟩
   · intro c hc d hd h
@@ -74,9 +74,9 @@ theorem card_pairs_at (S : Finset (Fin v)) (a : Fin v) (ha : a ∈ S) :
     rw [Finset.mem_filter, mem_pairs] at hp
     obtain ⟨hlt, ⟨h1, h2⟩, h | h⟩ := hp
     · refine ⟨p.2, Finset.mem_erase.2 ⟨by omega, h2⟩, ?_⟩
-      rw [if_neg (by omega), ← h]
+      rw [ite_eq_right (by omega), ← h]
     · refine ⟨p.1, Finset.mem_erase.2 ⟨by omega, h1⟩, ?_⟩
-      rw [if_pos (by omega), ← h]
+      rw [ite_eq_left (by omega), ← h]
 
 /-- A weighted count of the tags, evaluated block by block. -/
 theorem weigh (c : SBlock k v G → ℤ) (t : ℤ) (h : IsIntDesign c t)
@@ -95,15 +95,15 @@ theorem weigh (c : SBlock k v G → ℤ) (t : ℤ) (h : IsIntDesign c t)
     rw [Finset.sum_congr rfl (fun x _ => h2 x), Finset.sum_comm]
     refine Finset.sum_congr rfl (fun b _ => ?_)
     by_cases hb : p.1 ∈ b.supp ∧ p.2 ∈ b.supp
-    · rw [if_pos hb, Finset.sum_eq_single (b.pot p.1 * (b.pot p.2)⁻¹)]
+    · rw [ite_eq_left hb, Finset.sum_eq_single (b.pot p.1 * (b.pot p.2)⁻¹)]
       · have hu : b.Uses p.1 p.2 (b.pot p.1 * (b.pot p.2)⁻¹) := ⟨hb.1, hb.2, rfl⟩
-        rw [if_pos hu, mul_comm]
+        rw [ite_eq_left hu, mul_comm]
       · intro x _ hx
-        exact if_neg (fun hu => hx hu.2.2.symm)
+        exact ite_eq_right (fun hu => hx hu.2.2.symm)
       · intro hx
         exact absurd (Finset.mem_univ _) hx
-    · rw [if_neg hb, mul_zero]
-      exact Finset.sum_eq_zero (fun x _ => if_neg (fun hu => hb ⟨hu.1, hu.2.1⟩))
+    · rw [ite_eq_right hb, mul_zero]
+      exact Finset.sum_eq_zero (fun x _ => ite_eq_right (fun hu => hb ⟨hu.1, hu.2.1⟩))
   rw [Finset.sum_congr rfl h1, Finset.sum_comm]
   exact Finset.sum_congr rfl (fun b _ => (Finset.mul_sum _ _ _).symm)
 
@@ -113,8 +113,9 @@ theorem exists_sign (hn : Fintype.card G % 4 = 2) :
     ∃ s : G → ZMod 2, (∀ a b, s (a * b⁻¹) = s a + s b) ∧
       (Finset.univ.filter (fun g => s g = 1)).card * 2 = Fintype.card G := by
   classical
-  haveI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
-  obtain ⟨z, hz⟩ := exists_prime_orderOf_dvd_card (G := G) 2 (by omega)
+  obtain ⟨z, hz⟩ : ∃ z : G, orderOf z = 2 := by
+    have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+    exact exists_prime_orderOf_dvd_card 2 (by omega)
   have hz1 : z ≠ 1 := by
     intro h
     rw [h, orderOf_one] at hz
@@ -201,14 +202,14 @@ theorem admissible_of_isIntDesign (hk : 3 ≤ k) (hv : k < v) (c : SBlock k v G 
         fun p => (ite_and _ _ _ _).symm
       rw [Finset.sum_congr rfl (fun p _ => h4 p), Finset.sum_boole]
       by_cases ha : a ∈ b.supp
-      · rw [card_pairs_at b.supp a ha, b.card_supp, if_pos ha, mul_comm]
+      · rw [card_pairs_at b.supp a ha, b.card_supp, ite_eq_left ha, mul_comm]
       · have h5 : (pairs v).filter
             (fun p => (p.1 ∈ b.supp ∧ p.2 ∈ b.supp) ∧ (p.1 = a ∨ p.2 = a)) = ∅ := by
           refine Finset.filter_eq_empty_iff.2 (fun p _ hp => ?_)
           obtain ⟨⟨h1, h2⟩, h3 | h3⟩ := hp
           · exact ha (h3 ▸ h1)
           · exact ha (h3 ▸ h2)
-        rw [h5, if_neg ha]
+        rw [h5, ite_eq_right ha]
         simp
     rw [hL, Finset.sum_congr rfl (fun b _ => hR b), ← Finset.mul_sum] at hw
     exact Int.natCast_dvd_natCast.1 ⟨_, hw⟩
@@ -261,14 +262,14 @@ theorem admissible_of_isIntDesign (hk : 3 ≤ k) (hv : k < v) (c : SBlock k v G 
             intro a
             by_cases h1 : p.1 = a
             · have h5 : ¬ p.2 = a := fun h => hne (h1.trans h.symm)
-              rw [if_pos ⟨hb, Or.inl h1⟩, if_pos h1, if_neg h5, add_zero]
+              rw [ite_eq_left ⟨hb, Or.inl h1⟩, ite_eq_left h1, ite_eq_right h5, add_zero]
             · by_cases h5 : p.2 = a
-              · rw [if_pos ⟨hb, Or.inr h5⟩, if_neg h1, if_pos h5, zero_add]
-              · rw [if_neg (fun h => h.2.elim h1 h5), if_neg h1, if_neg h5, add_zero]
-          rw [if_pos hb, h2, hs, Finset.sum_congr rfl (fun a _ => h4 a), Finset.sum_add_distrib,
-            Finset.sum_ite_eq, Finset.sum_ite_eq, if_pos hb.1, if_pos hb.2]
-        · rw [if_neg hb, Int.cast_zero]
-          exact (Finset.sum_eq_zero (fun a _ => if_neg (fun h => hb h.1))).symm
+              · rw [ite_eq_left ⟨hb, Or.inr h5⟩, ite_eq_right h1, ite_eq_left h5, zero_add]
+              · rw [ite_eq_right (fun h => h.2.elim h1 h5), ite_eq_right h1, ite_eq_right h5, add_zero]
+          rw [ite_eq_left hb, h2, hs, Finset.sum_congr rfl (fun a _ => h4 a), Finset.sum_add_distrib,
+            Finset.sum_ite_eq, Finset.sum_ite_eq, ite_eq_left hb.1, ite_eq_left hb.2]
+        · rw [ite_eq_right hb, Int.cast_zero]
+          exact (Finset.sum_eq_zero (fun a _ => ite_eq_right (fun h => hb h.1))).symm
       have h6 : ∀ a ∈ b.supp, ∑ p ∈ pairs v,
           (if (p.1 ∈ b.supp ∧ p.2 ∈ b.supp) ∧ (p.1 = a ∨ p.2 = a) then f a else 0) = 0 := by
         intro a ha
