@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # Lean build for the formalization in lean/.
-# Runs on pushes to main, lean or lean-* that touch lean/ (and on manual dispatch); a newer push on the
-# same branch cancels a superseded run; no GitHub cache of .lake; 30-minute timeout (owner ceiling).
+# Runs on pushes to main, lean or lean-* that touch lean/ (and on manual dispatch); runs are grouped by commit,
+# so pushes by different authors do not cancel each other; no GitHub cache of .lake; 30-minute timeout (owner ceiling).
 name: lean
 on:
   push:
@@ -13,7 +13,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: lean-${{ github.ref }}
+  group: lean-${{ github.sha }}
   cancel-in-progress: true
 jobs:
   build:

@@ -5,6 +5,7 @@ import GBRD
 -- propext, Classical.choice and Quot.sound.
 #print axioms GBRD.SBlock.toPair_injective
 #print axioms GBRD.normalize
+#print axioms GBRD.admissible_of_isIntDesign
 #print axioms GBRD.admissible_of_isDesign
 #print axioms GBRD.le_P_of_isSimpleDesign
 #print axioms GBRD.theorem_one_necessity_simple
